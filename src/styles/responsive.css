@@ -2,202 +2,196 @@
    RESPONSIVE
 ========================================================= */
 
-/* Short desktop screens (typical 13" laptops): tighter spacing so the whole
-   hero, including the buttons and icons, fits on the first screen. */
-@media (min-width: 1025px) and (max-height: 800px) {
-  .about--landing .section-inner {
-    padding-top: var(--space-md);
-    padding-bottom: var(--space-sm);
+/* Short laptop screens: let the hero breathe less */
+@media (min-width: 1025px) and (max-height: 820px) {
+  :root {
+    --fs-hero: clamp(2.8rem, 4.8vw, 4.6rem);
   }
-
+  .about-grid {
+    min-height: 0;
+  }
   .about-photo-wrap {
-    max-width: 330px;
+    max-width: 280px;
   }
-
-  .hero-name {
-    margin-bottom: var(--space-sm);
+  .about-bio {
+    padding-block: 1.5rem 1rem;
   }
-
   .about-bio p {
-    font-size: 1.05rem;
-  }
-
-  .about-bio p + p {
-    margin-top: 0.6rem;
-  }
-
-  .about-actions,
-  .about-socials {
-    margin-top: 1.25rem;
-  }
-
-  .hero-notes {
-    margin-top: var(--space-md);
+    font-size: 1.12rem;
+    line-height: 1.72;
   }
 }
 
 /* Tablet */
 @media (max-width: 1024px) {
-  /* Single column: a small photo first, then the name under it, then the
-     bio, buttons and social icons. */
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: var(--gap);
     grid-template-areas:
-      "photo"
-      "name"
-      "bio"
-      "actions"
-      "socials";
-    /* No grid gap here either — same reasoning as the desktop rule
-       above. Spacing between name/photo/bio/actions/socials comes
-       entirely from their own margins (set below for the photo,
-       already in place for the rest) so it stays one consistent
-       rhythm instead of a gap value stacking on top of margins. */
-    row-gap: 0;
-  }
-
-  .hero-name {
-    font-size: clamp(3rem, 8vw, 4.25rem);
-  }
-
-  .about-photo-wrap {
-    justify-self: start;
-    max-width: 210px;
-    margin-top: 0;
-    margin-bottom: var(--space-md);
-  }
-
-  /* The panel no longer needs to fill the screen, and the corner captions
-     (which only made sense along the bottom of a full-screen hero) go away. */
-  .about--landing {
+      "name    name"
+      "photo   bio"
+      "actions socials";
     min-height: 0;
   }
 
-  .about--landing .section-inner {
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-lg);
+  .about-photo-wrap {
+    max-width: 260px;
   }
 
-  .hero-notes {
-    display: none;
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-card {
-    column-gap: var(--space-md);
+  /* an odd tile left alone right before the full-width one spans the row */
+  .project-card:nth-child(odd):nth-last-child(2):not(.project-card--full) {
+    grid-column: 1 / -1;
+  }
+
+  .project-card--full {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "image" "body" "btn";
+    grid-template-rows: auto;
+  }
+
+  .skills-groups {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
   :root {
-    --section-padding-y: 3rem;
-    --section-padding-x: 5vw;
-    --fs-h2: 2.2rem;
+    --section-padding-y: 2.75rem;
+    --section-padding-x: 4vw;
+    --gap: 12px;
+    --fs-h2: clamp(2.1rem, 11vw, 2.8rem);
+    --fs-hero: clamp(2.5rem, 12.5vw, 3.6rem);
+    --nav-h: 76px;
   }
 
-  /* ---- Phone hero ----
-     One centered column, top to bottom: round photo, name, bio, the two
-     buttons side by side, social icons. */
-  .hero-name {
-    font-size: clamp(2.4rem, 11vw, 3.1rem);
-    line-height: 1;
-    text-align: center;
-    margin: 0 0 var(--space-sm);
+  .navbar {
+    padding-top: 8px;
   }
 
-  .about--landing .section-inner {
-    padding-top: var(--space-md); /* keep the photo close to the navbar on phones */
-    padding-bottom: var(--space-md);
+  .nav-inner {
+    padding: 0.45rem 0.45rem 0.45rem 0.9rem;
   }
 
-  .about-photo-wrap {
-    justify-self: center;
-    max-width: 128px;
-    margin-bottom: var(--space-sm);
+  /* ---- Phone hero: photo, name, bio, buttons, socials ---- */
+  .hero-notes {
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.7rem;
   }
 
-  /* Phone: no tilt, a plain round photo with a white ring. */
-  .about-photo-card {
-    border-width: 4px;
-    border-radius: 50%;
-    transform: none;
-    box-shadow: none;
-  }
-
-  .about-image {
-    aspect-ratio: 1 / 1;
-    object-position: 50% 14%;
-  }
-
-  /* The bio is left-aligned (easier to read than centered paragraphs);
-     the photo and name above it stay centered. */
-  .about-bio {
+  .hero-notes p:last-child {
     text-align: left;
   }
 
-  .about-bio p {
-    font-size: 1rem;
-    line-height: 1.6;
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap);
+    grid-template-areas:
+      "photo"
+      "name"
+      "bio"
+      "actions"
+      "socials";
   }
 
-  .about-bio p + p {
-    margin-top: 0.75rem;
+  .hero-tile--name {
+    min-height: 0;
+    padding-top: 1.6rem;
+  }
+
+  .hero-sticker--name {
+    --size: 40px;
+    top: -14px;
+    right: 14px;
+  }
+
+  .hero-tile--photo {
+    padding: 2.5rem 1rem;
+  }
+
+  .about-photo-wrap {
+    max-width: 230px;
+  }
+
+  .photo-back-note {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .photo-face--back {
+    padding: 13%;
+    gap: 0.3rem;
+  }
+
+  .about-bio {
+    padding-block: 1.25rem 0.5rem;
+  }
+
+  .about-bio p {
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .about-socials {
+    justify-content: center;
   }
 
   .about-actions {
     flex-wrap: nowrap;
     gap: 0.6rem;
-    margin-top: var(--space-md);
   }
 
   .about-actions .btn {
     flex: 1 1 0;
     min-width: 0;
-    width: auto;
+    padding: 0.85rem 0.5rem;
     text-align: center;
-    padding: 0.9rem 0.5rem;
   }
 
-  .about-socials {
-    justify-content: center;
-    margin-top: var(--space-sm);
-  }
-
-  /* Collapsible mobile navigation. Open/closed comes from the "is-open"
-     class that Navbar.jsx toggles on .nav-right. */
+  /* ---- Collapsible navigation (Navbar.jsx toggles .is-open) ---- */
   .nav-burger {
     display: flex;
   }
 
   .nav-menu {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     left: 0;
     right: 0;
     flex-direction: column;
-    gap: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    max-height: 0;
-    overflow: hidden;
-    /* visibility keeps the collapsed links out of the Tab order (and away
-       from screen readers). It only flips to "hidden" AFTER the close
-       animation has finished, so the menu still slides away smoothly. */
+    gap: 0.35rem;
+    padding: 0.6rem;
+    background: var(--surface-raised);
+    border: var(--border) solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: 5px 5px 0 var(--shadow-hard);
+    opacity: 0;
     visibility: hidden;
-    transition: max-height var(--transition), visibility 0s linear var(--transition);
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity var(--transition), transform 0.3s var(--ease-out),
+      visibility 0s linear var(--transition);
   }
 
   .nav-right.is-open .nav-menu {
-    max-height: 400px;
+    opacity: 1;
     visibility: visible;
-    transition: max-height var(--transition), visibility 0s;
+    transform: none;
+    transition: opacity var(--transition), transform 0.3s var(--ease-out), visibility 0s;
   }
 
   .nav-backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(23, 57, 77, 0.55);
+    z-index: -1;
+    background: var(--overlay);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition);
@@ -209,102 +203,73 @@
   }
 
   .nav-link {
-    padding: 1rem var(--section-padding-x);
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
+    padding: 0.85rem 1rem;
     font-size: 1rem;
-    font-weight: 500;
+    border-radius: 12px;
   }
 
-  /* In the dropdown the sweeping underline makes no sense (it would be a
-     thick bar across the whole row): the current section gets a tinted row
-     and an accent bar on the left instead. */
-  .nav-link::after {
-    display: none;
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    transform: none;
   }
 
-  .nav-link.active {
-    color: var(--accent);
-    font-weight: 600;
-    background: var(--tint);
-    box-shadow: inset 3px 0 0 var(--accent);
-  }
-
-  .nav-link:last-child {
-    border-bottom: 0;
-  }
-
-  .nav-menu {
-    box-shadow: 0 18px 28px -18px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Skills: smaller chips so two or three fit per row. */
-  .skills-list {
-    gap: 0.5rem;
-  }
-
-  .skill-tag {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.88rem;
-  }
-
-  /* Project rows stack: name, details, screenshot, button. */
-  .project-card {
+  /* ---- Projects: one column ---- */
+  .projects-grid {
     grid-template-columns: minmax(0, 1fr);
-    /* full width, so the tint of the row in the middle of the screen reaches both edges */
-    margin-inline: calc(var(--section-padding-x) * -1);
-    padding: var(--space-md) var(--section-padding-x);
-    border-radius: 0;
   }
 
-  .project-head,
-  .project-body,
-  img.project-image,
-  .project-view-details {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .project-head {
-    margin-bottom: var(--space-sm);
-  }
-
-  .project-card::before,
-  .project-card:last-child::after {
-    left: var(--section-padding-x);
-    right: var(--section-padding-x);
+  .project-card:nth-child(odd):nth-last-child(2):not(.project-card--full) {
+    grid-column: auto;
   }
 
   .project-highlights {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-row {
-    flex-direction: column;
-    gap: 0.3rem;
+  /* ---- Skills ---- */
+  .skills-list {
+    gap: 0.5rem;
   }
 
-  .contact-value {
-    text-align: left;
+  .skill-tag {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.88rem;
   }
+
+  /* ---- Contact ---- */
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label arrow" "value arrow";
+    row-gap: 0.2rem;
+  }
+
+  .contact-label { grid-area: label; }
+  .contact-value { grid-area: value; }
+  .contact-arrow { grid-area: arrow; }
 
   .contact-row::before {
-    inset: 0 -0.75rem;
+    inset: 4px -0.5rem;
+    border-radius: var(--radius-md);
   }
 
-  /* Extra breathing room so the fixed back-to-top button in the
-     bottom-right corner never sits on top of the copyright line
-     on shorter phone screens. */
   .footer-note {
-    margin-bottom: 3.5rem;
+    margin-bottom: 3.5rem; /* room for the back-to-top button */
   }
 
-  /* Slightly smaller on phones so it feels less intrusive in the corner. */
   .back-to-top {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     right: 1rem;
     bottom: 1rem;
   }
 
+  .intro-skip {
+    bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-actions {
+    flex-wrap: wrap;
+  }
 }

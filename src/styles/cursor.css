@@ -1,0 +1,74 @@
+/* =========================================================
+   PIXEL CURSOR (CursorFollower component) — desktop only
+   The original pixel arrow / pixel hand, recoloured for the new palette:
+   fill = --cursor, 1-pixel outline = --cursor-edge (tokens.css), so it
+   stays visible on cream, Blue, Bay and the dark browns.
+========================================================= */
+html.has-pixel-cursor,
+html.has-pixel-cursor * {
+  cursor: none !important;
+}
+
+.pixel-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000; /* above the intro screen and the popup */
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.pixel-cursor.is-on {
+  opacity: 1;
+}
+
+.pixel-cursor svg {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  transform-origin: 0 0;
+  /* stepped, so even the press feedback looks like pixels */
+  transition: transform 0.1s steps(2);
+}
+
+.pixel-cursor .px-fill {
+  fill: var(--cursor);
+  transition: fill 0.3s ease;
+}
+
+.pixel-cursor .px-edge {
+  fill: var(--cursor-edge);
+  transition: fill 0.3s ease;
+}
+
+.pixel-cursor__hand {
+  display: none !important;
+}
+
+.pixel-cursor.is-link .pixel-cursor__arrow {
+  display: none;
+}
+
+.pixel-cursor.is-link .pixel-cursor__hand {
+  display: block !important;
+}
+
+.pixel-cursor.is-down svg {
+  transform: scale(0.8);
+}
+
+/* Never on touch / coarse pointers or small screens */
+@media (pointer: coarse), (hover: none), (max-width: 899px) {
+  .pixel-cursor {
+    display: none !important;
+  }
+}
+
+@media print {
+  .pixel-cursor {
+    display: none;
+  }
+}

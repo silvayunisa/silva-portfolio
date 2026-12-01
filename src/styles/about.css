@@ -1,83 +1,142 @@
 /* =========================================================
-   HERO / ABOUT
-   Same surface as the rest of the page (sky blue by day, dark at
-   night). The name is the one loud thing on the page: huge, heavy,
-   condensed capitals. Next to it a tilted photo in a white frame.
-   Everything else stays quiet.
+   HERO / ABOUT — editorial bento
+   Kept calm on purpose: only the name (Bay) and the photo (Blue) are
+   framed tiles. The bio, buttons and socials sit on open space with
+   generous whitespace so the text is easy to read. Grid areas are set
+   per screen size in responsive.css.
 ========================================================= */
-.about {
-  background: var(--surface);
-}
-
-.about--landing {  /* Fill the first screen under the 72px navbar so the corner captions sit at the bottom. */
-  min-height: calc(100svh - 72px);
-  display: flex;
-  flex-direction: column;
-}
-
 .about--landing .section-inner {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding-top: var(--space-lg);
+  padding-top: 1.25rem;
   padding-bottom: var(--space-md);
+}
+
+.hero-frame {
+  padding: 0;
+}
+
+/* Caption strip ("2040 PORTFOLIO ..." in the reference) */
+.hero-notes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.4rem 0.2rem 0.9rem;
+  font-size: var(--fs-tiny);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  animation: hero-fade 0.8s ease 0.5s both;
+}
+
+.hero-notes p {
+  max-width: none;
+}
+
+.hero-notes p:last-child {
+  text-align: right;
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  grid-template-areas:
-    "name    photo"
-    "bio     photo"
-    "actions photo"
-    "socials photo";
-  grid-template-rows: auto auto auto auto;
-  column-gap: var(--space-lg);
+  gap: var(--gap);
+  column-gap: clamp(1rem, 2vw, 1.5rem);
   row-gap: 0;
-  align-items: start;
-  margin-block: auto; /* centered in the space above the captions */
+  grid-template-columns: auto minmax(0, 1fr) minmax(300px, 0.8fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "name    name    photo"
+    "bio     bio     photo"
+    "actions socials photo";
+  min-height: calc(100svh - var(--nav-h) - 7rem);
 }
 
-.about-grid > .hero-name        { grid-area: name; }
-.about-grid > .about-photo-wrap { grid-area: photo; }
-.about-grid > .about-bio        { grid-area: bio; }
-.about-grid > .about-actions    { grid-area: actions; }
-.about-grid > .about-socials    { grid-area: socials; }
+.hero-tile--name    { grid-area: name; }
+.hero-tile--photo   { grid-area: photo; }
+.hero-tile--bio     { grid-area: bio; }
+.hero-tile--actions { grid-area: actions; }
+.hero-tile--socials { grid-area: socials; }
 
-/* ---- The name ---- */
+.hero-tile {
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  animation: tile-in 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+  transition: box-shadow 0.3s var(--ease-out), translate 0.3s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-tile--name:hover {
+    translate: -3px -3px;
+    box-shadow: 6px 6px 0 var(--tile-edge);
+  }
+}
+
+/* The open (unframed) parts of the hero */
+.hero-tile--bio,
+.hero-tile--actions,
+.hero-tile--socials {
+  padding-inline: clamp(0.25rem, 1vw, 0.75rem);
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Hold the hero entrance while the intro curtain is closed */
+html.is-intro .hero-tile,
+html.is-intro .hero-word,
+html.is-intro .hero-notes {
+  animation-play-state: paused;
+}
+
+/* ---- Name ---- */
+.hero-tile--name {
+  display: flex;
+  align-items: flex-end;
+  min-height: 12rem;
+}
+
 .hero-name {
-  /* font, capitals and letter-spacing come from the h1-h3 rule (Anton) */
   font-size: var(--fs-hero);
-  line-height: 1;
-  color: var(--hero-name);
-  margin: 0 0 var(--space-md);
-  translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -6px);
-  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--heading);
+  translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -5px);
+  transition: translate 0.5s var(--ease-out);
+  cursor: default;
 }
 
-/* Every letter reacts to the mouse: it hops up and flips to the hover
-   color, then eases back slowly, so moving across the name leaves a wave. */
 .hero-letter {
   display: inline-block;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.6s ease;
+  position: relative;
+  top: 0;
+  transition: transform 0.6s var(--ease-out), color 0.6s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-letter:hover {
-    transform: translateY(-0.08em);
-    color: var(--hero-hover);
+    transform: translateY(-0.08em) rotate(-4deg);
+    color: var(--ink-soft);
     transition-duration: 0.15s;
   }
 }
 
-/* The words rise into place one after another once, when the page loads.
-   (Skipped for "reduce motion" — see effects.css.) The last word always
-   gets its own line: "SILVA YUNISA" / "NASUTION". */
 .hero-word {
   display: inline-block;
-  animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
+  animation: hero-rise 0.85s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 90ms);
 }
 
 .hero-word:last-of-type {
@@ -87,7 +146,7 @@
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(0.18em);
+    transform: translateY(0.25em);
   }
   to {
     opacity: 1;
@@ -95,175 +154,309 @@
   }
 }
 
-/* Tap / click a letter: every letter hops once, the delay growing with its
-   distance from the one that was tapped (set from About.jsx). */
 .hero-name.is-wave .hero-letter {
-  animation: letter-hop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: letter-hop 0.7s var(--ease-out) both;
 }
 
 @keyframes letter-hop {
-  0%,
-  100% {
-    top: 0;
-    color: var(--hero-name);
-  }
-  35% {
-    top: -0.18em;
-    color: var(--hero-hover);
-  }
+  0%, 100% { top: 0; }
+  35%      { top: -0.18em; }
 }
 
-/* ---- Bio ----
-   Both paragraphs share one font, size, weight and color, so the text under
-   the name reads as a single block. (The name itself is the only display type.) */
+.hero-sticker--name {
+  position: absolute;
+  top: clamp(0.9rem, 2vw, 1.5rem);
+  right: clamp(0.9rem, 2vw, 1.5rem);
+  --size: 52px;
+  --rot: 8deg;
+}
+
+/* ---- Bio ---- */
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2rem, 4.5vh, 3.25rem) clamp(1.5rem, 3vh, 2.25rem);
+}
+
 .about-bio p {
   max-width: 34em;
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: clamp(1.15rem, 1.35vw, 1.3rem);
+  line-height: 1.8;
   color: var(--ink);
 }
 
 .about-bio p + p {
-  margin-top: 0.9rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
 }
 
+/* ---- Buttons ---- */
 .about-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
-  margin-top: var(--space-md);
-}
-
-.about-actions .btn {
-  width: fit-content;
-}
-
-.btn-outline {
-  background: none;
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.btn-outline:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
+  padding-block: 0.5rem 0.25rem;
 }
 
 /* ---- Social icons ---- */
 .about-socials {
   display: flex;
-  gap: 0.5rem;
-  margin-top: var(--space-md);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding-block: 0.5rem 0.25rem;
 }
 
 .social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  color: var(--ink);
-  transition: color var(--transition), border-color var(--transition), background var(--transition),
-    translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--border) solid var(--brown);
+  border-radius: 12px;
+  background: var(--blue);
+  color: var(--brown);
+  box-shadow: 2px 2px 0 var(--pop-shadow);
+  transition: background-color var(--transition), transform 0.25s var(--ease-spring),
+    box-shadow 0.2s var(--ease-out), translate 0.3s var(--ease-out);
+}
+
+.social-icon:nth-child(2) {
+  background: var(--surface-raised);
+}
+
+:root[data-theme="dark"] .social-icon:nth-child(2) {
+  background: var(--cream);
 }
 
 .social-icon svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 
 .social-icon:hover,
 .social-icon:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--tint);
+  background: var(--bay);
+  transform: translate(-2px, -2px) rotate(-6deg);
+  box-shadow: 4px 4px 0 var(--pop-shadow);
 }
 
-/* ---- Portrait: a tilted photo in a white frame ----
-   <Reveal> animates the wrapper; the card inside carries the resting
-   angle and the mouse tilt (--tilt-x / --tilt-y, set by useTilt). */
+.social-icon:active {
+  transform: scale(0.92);
+  box-shadow: 0 0 0 var(--brown);
+}
+
+/* ---- Photo tile: round portrait with layered silhouettes ---- */
+.hero-tile--photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 .about-photo-wrap {
   width: 100%;
-  max-width: 380px;
-  justify-self: end;
-  align-self: center;
-  perspective: 900px;
+  max-width: 330px;
+  perspective: 1100px;
 }
 
-.about-photo-card {
+.photo-stage {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
-  border: 10px solid rgba(255, 255, 255, 0.95);
-  border-radius: 22px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 8px);
+  transition: transform 0.35s var(--ease-out), translate 0.5s var(--ease-out);
+}
+
+/* Two organic blobs (Bay + Blue, framed) peeking out behind the photo,
+   slowly morphing, plus a dashed orbit ring. */
+.photo-blob {
+  position: absolute;
+  inset: -9%;
+  border: var(--border) solid var(--brown);
+  pointer-events: none;
+}
+
+.photo-blob--bay {
+  background: var(--bay);
+  border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+  translate: -7% -4%;
+  rotate: -8deg;
+  animation: blob-morph 11s ease-in-out infinite;
+}
+
+.photo-blob--blue {
+  inset: -4%;
+  background: var(--blue);
+  border-radius: 42% 58% 38% 62% / 58% 40% 60% 42%;
+  translate: 7% 6%;
+  rotate: 12deg;
+  animation: blob-morph 13s ease-in-out infinite reverse;
+}
+
+/* On the Blue tile, a dotted texture keeps the second layer readable */
+.hero-tile--photo .photo-blob--blue {
+  background-image: radial-gradient(rgba(81, 50, 41, 0.28) 1.3px, transparent 1.4px);
+  background-size: 12px 12px;
+}
+
+.photo-orbit {
+  position: absolute;
+  inset: -16%;
+  border: 1.5px dashed var(--line);
+  border-radius: 50%;
+  animation: orbit-spin 40s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes blob-morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
+  33%      { border-radius: 40% 60% 45% 55% / 60% 38% 62% 40%; }
+  66%      { border-radius: 52% 48% 62% 38% / 42% 60% 40% 58%; }
+}
+
+@keyframes orbit-spin {
+  to { rotate: 360deg; }
+}
+
+/* The photo itself: perfectly round on every screen; clickable 3D flip */
+.about-photo-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  perspective: 1000px;
+  outline-offset: 6px;
+}
+
+.photo-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-spring);
+}
+
+.about-photo-card.is-flipped .photo-flip {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-photo-card:not(.is-flipped):hover .photo-flip {
+    transform: rotateY(-14deg) scale(1.02);
+  }
+  .about-photo-card.is-flipped:hover .photo-flip {
+    transform: rotateY(194deg) scale(1.02);
+  }
+}
+
+.photo-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
   overflow: hidden;
-  background: #fff;
-  transform: rotate(3deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  /* depth: the photo drifts with the mouse while the name drifts the other way */
-  translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 10px);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-  box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.45); /* soft, no hard offset block */
+  border: var(--border) solid var(--brown);
+  box-shadow: 0 18px 40px -22px rgba(81, 50, 41, 0.55);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Tap / click the photo: a quick wobble (uses the separate `rotate` and
-   `scale` properties, so it stacks on top of the resting tilt). */
-.about-photo-card.is-wobble {
-  animation: photo-wobble 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@keyframes photo-wobble {
-  0%   { rotate: 0deg;    scale: 1; }
-  25%  { rotate: -6deg;   scale: 0.94; }
-  55%  { rotate: 4deg;    scale: 1.04; }
-  80%  { rotate: -1.5deg; scale: 0.99; }
-  100% { rotate: 0deg;    scale: 1; }
+/* The photo is a cut-out (transparent background), set on a soft cream
+   glow, so there is no white "pas foto" box inside the circle. */
+.photo-face--front {
+  background:
+    radial-gradient(circle at 50% 38%, var(--cream) 0 34%, transparent 70%),
+    radial-gradient(circle at 50% 100%, var(--bay), var(--cream) 75%);
 }
 
 .about-image {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 12%;
-  background: #fff;
+  object-position: 50% 0%;
+  transform: translateY(4%) scale(1.04);
+  transform-origin: 50% 100%;
 }
 
-/* ---- Corner captions along the bottom of the hero (desktop) ---- */
-.hero-notes {
+.photo-face--back {
+  transform: rotateY(180deg);
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-small);
-  color: var(--ink-soft);
-  animation: hero-fade 0.9s ease 0.6s both;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 18%;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(244, 241, 226, 0.65), transparent 55%),
+    var(--bay);
+  color: var(--brown);
 }
 
-.hero-notes p {
-  max-width: 30em;
+.photo-back-name {
+  font-weight: 750;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 0.2rem;
 }
 
-.hero-notes p:last-child {
-  text-align: right;
-}
-
-@keyframes hero-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* ---- Chips (project tags, modal tags) ---- */
-.tag {
-  border: 1px solid var(--line);
+.photo-back-note {
+  font-size: clamp(0.72rem, 1vw, 0.88rem);
+  font-weight: 550;
+  line-height: 1.35;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid var(--brown);
   border-radius: 999px;
-  padding: 0.28rem 0.8rem;
-  font-size: var(--fs-tiny);
-  font-weight: 500;
-  color: var(--ink-soft);
-  background: none;
+  background: var(--blue);
 }
+
+.photo-back-note:last-child {
+  background: var(--cream);
+}
+
+/* Small "flip me" badge on the photo's edge */
+.photo-flip-hint {
+  position: absolute;
+  left: 6%;
+  bottom: 4%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--border) solid var(--brown);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 2px 2px 0 var(--pop-shadow);
+  animation: hint-spin 3.2s var(--ease-out) infinite;
+}
+
+@keyframes hint-spin {
+  0%, 70% { rotate: 0deg; }
+  100%    { rotate: 360deg; }
+}
+
+/* Stickers around the photo */
+.photo-sticker {
+  position: absolute;
+  z-index: 4;
+  --size: clamp(40px, 4vw, 52px);
+}
+
+.photo-sticker--a { top: -6%;  left: -4%;   --rot: -12deg; --d: 0.4s; }
+.photo-sticker--b { top: 4%;   right: -8%;  --rot: 10deg;  --d: 1.2s; }
+.photo-sticker--c { bottom: -4%; right: 6%; --rot: -4deg;  --d: 2s; }

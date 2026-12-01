@@ -11,7 +11,7 @@ export const profile = {
   logo: 'Silva Yunisa',
 
   photo: {
-    src: '/silva-profile.jpg',
+    src: '/silva-profile.webp',
     alt: 'Silva Yunisa Nasution',
   },
 

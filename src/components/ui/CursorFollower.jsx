@@ -1,23 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-// Pixel cursor: a pixel-art arrow that replaces the system pointer on the page.
+// Pixel cursor (restored from the earlier version of the site): a pixel-art
+// arrow that replaces the system pointer, turning into a pixel hand over
+// anything clickable and shrinking a little while the mouse button is held.
 // - It sits exactly under the real pointer (no lag), so aiming stays precise.
-// - Over links and buttons it turns into a pixel hand.
-// - It shrinks a little while the mouse button is held down.
-// - Over a project row it steps aside, because the "View Details" label takes over there.
-// - Colors come from --cursor (fill) and --cursor-edge (outline), so it follows
-//   day/night and eases between them.
-// - Mouse: the system pointer is only hidden once this cursor has actually
-//   appeared (first mouse move), so a visitor is never left without a pointer.
-// - Touch / pen: there is no pointer to replace, so the same pixel cursor
-//   appears under the finger while it is down (a bit bigger, so it is not
-//   hidden by the fingertip), follows the finger, and fades out shortly
-//   after it lifts.
-// Styles: effects.css (.pixel-cursor).
+// - Colours come from --cursor (fill) and --cursor-edge (1-pixel outline):
+//   Mother Earth with a cream edge by day, The Bay with a brown edge at night.
+// - The system pointer is only hidden after the first mouse move, so a
+//   visitor is never left without a pointer.
+// - Desktop only: on touch screens / coarse pointers / windows narrower than
+//   900px the component renders nothing (cursor.css hides it as a backup).
+// Styles: cursor.css (.pixel-cursor).
 
+const DESKTOP_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 900px)';
 const PX = 2; // one art pixel = 2 CSS pixels
-const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, summary';
-const STAND_ASIDE = '.project-card';
+const INTERACTIVE =
+  'a, button, [role="button"], input, textarea, select, summary, .sticker, .skill-tag, .project-card';
 
 // X = outline, O = fill, . = transparent
 const ARROW = [
@@ -103,48 +101,54 @@ function Sprite({ rows, className, hotspot = { x: 0, y: 0 } }) {
   );
 }
 
+function useDesktopPointer() {
+  const [ok, setOk] = useState(
+    () => window.matchMedia(DESKTOP_QUERY).matches && !window.matchMedia('(pointer: coarse)').matches
+  );
+
+  useEffect(() => {
+    const fine = window.matchMedia(DESKTOP_QUERY);
+    const coarse = window.matchMedia('(pointer: coarse)');
+    const update = () => setOk(fine.matches && !coarse.matches);
+    fine.addEventListener('change', update);
+    coarse.addEventListener('change', update);
+    return () => {
+      fine.removeEventListener('change', update);
+      coarse.removeEventListener('change', update);
+    };
+  }, []);
+
+  return ok;
+}
+
 export default function CursorFollower() {
+  const enabled = useDesktopPointer();
   const cursorRef = useRef(null);
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    if (!cursor) return undefined;
+    if (!enabled || !cursor) return undefined;
 
     const root = document.documentElement;
     let x = 0;
     let y = 0;
     let frame = 0;
     let mouseStarted = false;
-    let touchActive = false;
-    let hideTimer = 0;
 
     const draw = () => {
       frame = 0;
       cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
 
-    const aim = (e, touch) => {
-      x = e.clientX;
-      y = e.clientY;
-      const el = e.target instanceof Element ? e.target : null;
+    const aim = (el) => {
       cursor.classList.toggle('is-link', !!el?.closest(INTERACTIVE));
-      // the "View Details" label only exists for the mouse
-      cursor.classList.toggle('is-aside', !touch && !!el?.closest(STAND_ASIDE));
     };
 
     const onMove = (e) => {
-      if (e.pointerType !== 'mouse') {
-        if (touchActive) {
-          aim(e, true);
-          if (!frame) frame = requestAnimationFrame(draw);
-        }
-        return;
-      }
-      // A mouse is back (hybrid laptops): leave touch mode.
-      clearTimeout(hideTimer);
-      touchActive = false;
-      cursor.classList.remove('is-touch');
-      aim(e, false);
+      if (e.pointerType !== 'mouse') return; // touch / pen keep their own feedback
+      x = e.clientX;
+      y = e.clientY;
+      aim(e.target instanceof Element ? e.target : null);
       if (!mouseStarted) {
         // First move: from now on this cursor stands in for the system pointer.
         mouseStarted = true;
@@ -155,26 +159,9 @@ export default function CursorFollower() {
     };
 
     const onDown = (e) => {
-      cursor.classList.add('is-down');
-      if (e.pointerType === 'mouse') return;
-      // Finger / pen: show the cursor right where it touched.
-      clearTimeout(hideTimer);
-      touchActive = true;
-      aim(e, true);
-      if (frame) cancelAnimationFrame(frame);
-      draw();
-      cursor.classList.add('is-touch', 'is-on');
+      if (e.pointerType === 'mouse') cursor.classList.add('is-down');
     };
-
-    const onUp = (e) => {
-      cursor.classList.remove('is-down');
-      if (e.pointerType === 'mouse' || !touchActive) return;
-      touchActive = false;
-      // linger a moment so the cursor can be seen once the fingertip is gone;
-      // a scroll gesture cancels the touch, so that one fades out sooner
-      hideTimer = setTimeout(() => cursor.classList.remove('is-on'), e.type === 'pointercancel' ? 120 : 800);
-    };
-
+    const onUp = () => cursor.classList.remove('is-down');
     const onLeave = (e) => {
       if (e.pointerType === 'mouse') cursor.classList.remove('is-on');
     };
@@ -182,19 +169,15 @@ export default function CursorFollower() {
       if (e.pointerType === 'mouse' && mouseStarted) cursor.classList.add('is-on');
     };
 
-    // The popup opening or closing changes what is under a mouse that has not
-    // moved, and no pointer event says so. Look again shortly after a click
-    // or a key press (Esc closes the popup).
+    // Popups and the intro change what is under a mouse that has not moved,
+    // and no pointer event says so. Look again shortly after a click or key.
     let recheckTimers = [];
     const recheck = () => {
-      if (!mouseStarted || touchActive) return;
-      const el = document.elementFromPoint(x, y);
-      cursor.classList.toggle('is-link', !!el?.closest(INTERACTIVE));
-      cursor.classList.toggle('is-aside', !!el?.closest(STAND_ASIDE));
+      if (mouseStarted) aim(document.elementFromPoint(x, y));
     };
     const recheckSoon = () => {
       recheckTimers.forEach(clearTimeout);
-      recheckTimers = [setTimeout(recheck, 80), setTimeout(recheck, 450)];
+      recheckTimers = [setTimeout(recheck, 80), setTimeout(recheck, 450), setTimeout(recheck, 1200)];
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -216,10 +199,11 @@ export default function CursorFollower() {
       root.removeEventListener('pointerleave', onLeave);
       root.removeEventListener('pointerenter', onEnter);
       root.classList.remove('has-pixel-cursor');
-      clearTimeout(hideTimer);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div ref={cursorRef} className="pixel-cursor" aria-hidden="true">

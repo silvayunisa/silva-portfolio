@@ -1,19 +1,19 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { profile } from '../../data/profile.js';
 import { useTilt } from '../../hooks/useTilt.js';
 import { socialIcons } from '../ui/Icons.jsx';
-import Reveal from '../ui/Reveal.jsx';
+import Sticker from '../ui/Sticker.jsx';
 
-// About doubles as the landing section: name, photo, bio, buttons, socials.
-// These are 5 direct children of .about-grid on purpose — CSS grid areas
-// (see about.css) reorder them per screen size: photo beside the name on
-// desktop (name on the left, photo on the right), photo -> name -> bio ->
-// buttons -> socials on tablet/phone.
-// (<Reveal> renders the element itself, so they still are.)
+// About doubles as the landing section, laid out as a light editorial bento:
+// a caption strip on top (the two hero notes), two framed tiles (name and
+// photo) and, on open space without boxes, the bio, buttons and socials.
+// CSS grid areas (about.css / responsive.css) arrange the tiles per screen
+// size. The tiles rise in once the intro curtain opens (CSS animation,
+// held by <html class="is-intro">).
 export default function About() {
   const sectionRef = useRef(null);
-  const cardRef = useRef(null);
-  useTilt(sectionRef, cardRef); // the photo leans toward the mouse (desktop only)
+  const stageRef = useRef(null);
+  useTilt(sectionRef, stageRef); // the photo leans toward the mouse (desktop only)
 
   // Tap (or click) a letter of the name: a wave of hops runs outward from it.
   const nameRef = useRef(null);
@@ -36,13 +36,15 @@ export default function About() {
     waveTimer.current = setTimeout(() => heading.classList.remove('is-wave'), 1600);
   };
 
-  // Tap (or click) the photo: it wobbles like a pinned picture.
-  const wobblePhoto = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.classList.remove('is-wobble');
-    void card.offsetWidth;
-    card.classList.add('is-wobble');
+  // Click / tap / Enter on the photo: it flips over like a card and shows
+  // the two hero notes on its back.
+  const [flipped, setFlipped] = useState(false);
+  const flip = () => setFlipped((f) => !f);
+  const onPhotoKey = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      flip();
+    }
   };
 
   let letterIndex = 0; // numbers the letters across the whole name, for the wave
@@ -50,76 +52,112 @@ export default function About() {
   return (
     <section id="about" className="about about--landing" ref={sectionRef}>
       <div className="section-inner">
-        <div className="about-grid">
-          {/* Each word rises in on load (CSS, see about.css) */}
-          {/* Letters are split only for the hover effect; the heading keeps one
-              plain label for screen readers. */}
-          <h1 className="hero-name" aria-label={profile.name} ref={nameRef} onPointerDown={startWave}>
-            {profile.name.split(' ').map((word, i) => (
-              <Fragment key={word}>
-                <span className="hero-word" aria-hidden="true" style={{ '--i': i }}>
-                  {[...word].map((letter, j) => (
-                    <span key={j} className="hero-letter" data-k={letterIndex++}>
-                      {letter}
-                    </span>
-                  ))}
-                </span>{' '}
-              </Fragment>
+        <div className="hero-frame">
+          {/* Caption strip along the top of the frame */}
+          <div className="hero-notes">
+            {profile.heroNotes.map((note) => (
+              <p key={note}>{note}</p>
             ))}
-          </h1>
+          </div>
 
-          <Reveal className="about-photo-wrap">
-            <div
-              className="about-photo-card"
-              ref={cardRef}
-              onPointerDown={wobblePhoto}
-              onAnimationEnd={(e) => e.currentTarget.classList.remove('is-wobble')}
-            >
-              <img src={profile.photo.src} alt={profile.photo.alt} className="about-image" />
+          <div className="about-grid">
+            <div className="hero-tile hero-tile--name tile tile--bay" style={{ '--d': '0s' }}>
+              {/* Letters are split only for the hover effect; the heading keeps
+                  one plain label for screen readers. */}
+              <h1 className="hero-name" aria-label={profile.name} ref={nameRef} onPointerDown={startWave}>
+                {profile.name.split(' ').map((word, i) => (
+                  <Fragment key={word}>
+                    <span className="hero-word" aria-hidden="true" style={{ '--i': i }}>
+                      {[...word].map((letter, j) => (
+                        <span key={j} className="hero-letter" data-k={letterIndex++}>
+                          {letter}
+                        </span>
+                      ))}
+                    </span>{' '}
+                  </Fragment>
+                ))}
+              </h1>
+              <Sticker icon="sparkle" tone="blue" className="hero-sticker hero-sticker--name" />
             </div>
-          </Reveal>
 
-          <Reveal className="about-bio">
-            {profile.bio.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </Reveal>
+            <div className="hero-tile hero-tile--photo tile tile--blue" style={{ '--d': '0.12s' }}>
+              <div className="about-photo-wrap">
+                <div className="photo-stage" ref={stageRef}>
+                  {/* Layered organic silhouettes behind the round photo */}
+                  <span className="photo-blob photo-blob--bay" aria-hidden="true" />
+                  <span className="photo-blob photo-blob--blue" aria-hidden="true" />
+                  <span className="photo-orbit" aria-hidden="true" />
 
-          <Reveal className="about-actions">
-            {profile.actions.map((action) => (
-              <a
-                key={action.label}
-                href={action.href}
-                className={action.variant === 'outline' ? 'btn btn-outline' : 'btn'}
-              >
-                {action.label}
-              </a>
-            ))}
-          </Reveal>
+                  <div
+                    className={flipped ? 'about-photo-card is-flipped' : 'about-photo-card'}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={flipped}
+                    aria-label={`${profile.photo.alt} — flip photo`}
+                    onClick={flip}
+                    onKeyDown={onPhotoKey}
+                  >
+                    <div className="photo-flip">
+                      <div className="photo-face photo-face--front">
+                        <img src={profile.photo.src} alt="" className="about-image" />
+                      </div>
+                      <div className="photo-face photo-face--back" aria-hidden={!flipped}>
+                        <p className="photo-back-name">{profile.logo}</p>
+                        {profile.heroNotes.map((note) => (
+                          <p key={note} className="photo-back-note">
+                            {note}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
 
-          <Reveal className="about-socials">
-            {profile.links.map((link) => {
-              const Icon = socialIcons[link.id];
-              return (
+                  <span className="photo-flip-hint" aria-hidden="true">
+                    ↻
+                  </span>
+
+                  <Sticker icon="heart" tone="bay" className="photo-sticker photo-sticker--a" />
+                  <Sticker icon="bolt" tone="blue" className="photo-sticker photo-sticker--b" />
+                  <Sticker icon="flower" tone="bay" className="photo-sticker photo-sticker--c" />
+                </div>
+              </div>
+            </div>
+
+            <div className="hero-tile hero-tile--bio about-bio" style={{ '--d': '0.22s' }}>
+              {profile.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="hero-tile hero-tile--actions about-actions" style={{ '--d': '0.3s' }}>
+              {profile.actions.map((action) => (
                 <a
-                  key={link.id}
-                  href={link.href}
-                  className="social-icon"
-                  aria-label={link.ariaLabel}
-                  {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
+                  key={action.label}
+                  href={action.href}
+                  className={action.variant === 'outline' ? 'btn btn-outline' : 'btn'}
                 >
-                  <Icon />
+                  {action.label}
                 </a>
-              );
-            })}
-          </Reveal>
-        </div>
+              ))}
+            </div>
 
-        {/* Corner captions, desktop only (hidden on tablet/phone in responsive.css) */}
-        <div className="hero-notes">
-          {profile.heroNotes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
+            <div className="hero-tile hero-tile--socials about-socials" style={{ '--d': '0.38s' }}>
+              {profile.links.map((link) => {
+                const Icon = socialIcons[link.id];
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    className="social-icon"
+                    aria-label={link.ariaLabel}
+                    {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
