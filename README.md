@@ -28,7 +28,7 @@ src/data/                SEMUA isi konten: profil, project, skills, menu
 src/components/layout/   Navbar, ThemeToggle, SkipLink, Intro (layar pembuka)
 src/components/sections/ About, Projects, Skills, Contact
 src/components/projects/ ProjectCard (satu baris project), ProjectModal (popup View Details)
-src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CustomCursor,
+src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CursorFollower,
                          Sticker, ScrollProgress, BackToTop, ikon
 src/hooks/               useTheme, useScroll, useActiveSection,
                          useTilt (foto miring), useMagnetic (tombol "tertarik" kursor)
@@ -53,11 +53,13 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   hapus `intro-seen` di sessionStorage untuk melihatnya lagi.
 - **Stiker** (`Sticker.jsx`) — kotak kecil berbingkai dengan ikon; bergoyang
   pelan, wiggle saat hover, berputar saat diklik.
-- **About** — bento: strip caption, tile nama, foto bulat (desktop & mobile)
-  dengan siluet blob berlapis; klik foto = flip 3D yang menampilkan catatan
-  singkat di baliknya.
+- **About** — strip caption, tile nama dan tile foto berbingkai; bio, tombol,
+  dan ikon sosial tanpa kotak agar lega dibaca. Foto (`public/silva-profile.webp`,
+  cutout berlatar transparan) bulat di atas siluet blob berlapis; klik foto =
+  flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
   project `layout: 'full'` memenuhi satu baris.
-- **Kursor kustom** (`CustomCursor.jsx`) — hanya desktop; titik + cincin,
-  membesar di elemen yang bisa diklik dan jadi badge "View" di kartu project.
-  Tidak dirender sama sekali di layar sentuh / pointer kasar / layar < 900px.
+- **Pixel cursor** (`CursorFollower.jsx`, gaya versi lama) — panah pixel,
+  jadi tangan pixel di atas elemen yang bisa diklik, mengecil saat ditekan.
+  Warna: cokelat bergaris cream (terang), bay bergaris cokelat (gelap).
+  Hanya desktop; tidak dirender di layar sentuh / pointer kasar / < 900px.

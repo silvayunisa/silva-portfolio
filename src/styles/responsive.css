@@ -13,8 +13,12 @@
   .about-photo-wrap {
     max-width: 280px;
   }
+  .about-bio {
+    padding-block: 1.5rem 1rem;
+  }
   .about-bio p {
-    font-size: 1.05rem;
+    font-size: 1.12rem;
+    line-height: 1.72;
   }
 }
 
@@ -22,6 +26,8 @@
 @media (max-width: 1024px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: var(--gap);
     grid-template-areas:
       "name    name"
       "photo   bio"
@@ -85,6 +91,7 @@
 
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap);
     grid-template-areas:
       "photo"
       "name"
@@ -122,8 +129,17 @@
     gap: 0.3rem;
   }
 
+  .about-bio {
+    padding-block: 1.25rem 0.5rem;
+  }
+
   .about-bio p {
-    font-size: 1rem;
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .about-socials {
+    justify-content: center;
   }
 
   .about-actions {

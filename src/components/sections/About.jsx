@@ -4,9 +4,9 @@ import { useTilt } from '../../hooks/useTilt.js';
 import { socialIcons } from '../ui/Icons.jsx';
 import Sticker from '../ui/Sticker.jsx';
 
-// About doubles as the landing section, laid out as an editorial bento:
-// a framed "slide" with a caption strip on top (the two hero notes) and
-// tiles for the name, the photo, the bio, the buttons and the socials.
+// About doubles as the landing section, laid out as a light editorial bento:
+// a caption strip on top (the two hero notes), two framed tiles (name and
+// photo) and, on open space without boxes, the bio, buttons and socials.
 // CSS grid areas (about.css / responsive.css) arrange the tiles per screen
 // size. The tiles rise in once the intro curtain opens (CSS animation,
 // held by <html class="is-intro">).
@@ -123,13 +123,13 @@ export default function About() {
               </div>
             </div>
 
-            <div className="hero-tile hero-tile--bio tile tile--plain about-bio" style={{ '--d': '0.22s' }}>
+            <div className="hero-tile hero-tile--bio about-bio" style={{ '--d': '0.22s' }}>
               {profile.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="hero-tile hero-tile--actions tile tile--blue about-actions" style={{ '--d': '0.3s' }}>
+            <div className="hero-tile hero-tile--actions about-actions" style={{ '--d': '0.3s' }}>
               {profile.actions.map((action) => (
                 <a
                   key={action.label}
@@ -141,7 +141,7 @@ export default function About() {
               ))}
             </div>
 
-            <div className="hero-tile hero-tile--socials tile tile--bay about-socials" style={{ '--d': '0.38s' }}>
+            <div className="hero-tile hero-tile--socials about-socials" style={{ '--d': '0.38s' }}>
               {profile.links.map((link) => {
                 const Icon = socialIcons[link.id];
                 return (

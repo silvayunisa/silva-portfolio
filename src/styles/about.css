@@ -1,8 +1,9 @@
 /* =========================================================
    HERO / ABOUT — editorial bento
-   A framed "slide": caption strip on top, then tiles for the name
-   (Bay), the round photo (Blue), the bio (plain), buttons (Blue) and
-   socials (Bay). Grid areas are set per screen size in responsive.css.
+   Kept calm on purpose: only the name (Bay) and the photo (Blue) are
+   framed tiles. The bio, buttons and socials sit on open space with
+   generous whitespace so the text is easy to read. Grid areas are set
+   per screen size in responsive.css.
 ========================================================= */
 .about--landing .section-inner {
   padding-top: 1.25rem;
@@ -10,10 +11,7 @@
 }
 
 .hero-frame {
-  border: var(--border) solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-  padding: 0 var(--gap) var(--gap);
+  padding: 0;
 }
 
 /* Caption strip ("2040 PORTFOLIO ..." in the reference) */
@@ -21,7 +19,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
-  padding: 0.7rem 0.35rem;
+  padding: 0.4rem 0.2rem 0.9rem;
   font-size: var(--fs-tiny);
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -41,7 +39,10 @@
 .about-grid {
   display: grid;
   gap: var(--gap);
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(300px, 1fr);
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+  row-gap: 0;
+  grid-template-columns: auto minmax(0, 1fr) minmax(300px, 0.8fr);
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "name    name    photo"
     "bio     bio     photo"
@@ -63,14 +64,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-tile:hover {
+  .hero-tile--name:hover {
     translate: -3px -3px;
     box-shadow: 6px 6px 0 var(--tile-edge);
   }
-  .hero-tile--photo:hover {
-    translate: none;
-    box-shadow: none;
-  }
+}
+
+/* The open (unframed) parts of the hero */
+.hero-tile--bio,
+.hero-tile--actions,
+.hero-tile--socials {
+  padding-inline: clamp(0.25rem, 1vw, 0.75rem);
 }
 
 @keyframes tile-in {
@@ -172,21 +176,18 @@ html.is-intro .hero-notes {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding-block: clamp(2rem, 4.5vh, 3.25rem) clamp(1.5rem, 3vh, 2.25rem);
 }
 
 .about-bio p {
-  max-width: 40em;
-  font-size: var(--fs-lead);
-  line-height: 1.6;
+  max-width: 34em;
+  font-size: clamp(1.15rem, 1.35vw, 1.3rem);
+  line-height: 1.8;
   color: var(--ink);
 }
 
-.about-bio p:first-child::first-letter {
-  font-weight: 700;
-}
-
 .about-bio p + p {
-  margin-top: 0.85rem;
+  margin-top: 1.25rem;
   color: var(--ink-soft);
 }
 
@@ -196,14 +197,16 @@ html.is-intro .hero-notes {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  padding-block: 0.5rem 0.25rem;
 }
 
 /* ---- Social icons ---- */
 .about-socials {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.6rem;
+  padding-block: 0.5rem 0.25rem;
 }
 
 .social-icon {
@@ -359,18 +362,27 @@ html.is-intro .hero-notes {
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid var(--brown);
-  box-shadow: 6px 6px 0 var(--pop-shadow);
+  border: var(--border) solid var(--brown);
+  box-shadow: 0 18px 40px -22px rgba(81, 50, 41, 0.55);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+/* The photo is a cut-out (transparent background), set on a soft cream
+   glow, so there is no white "pas foto" box inside the circle. */
+.photo-face--front {
+  background:
+    radial-gradient(circle at 50% 38%, var(--cream) 0 34%, transparent 70%),
+    radial-gradient(circle at 50% 100%, var(--bay), var(--cream) 75%);
 }
 
 .about-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 14%;
-  background: var(--bay);
+  object-position: 50% 0%;
+  transform: translateY(4%) scale(1.04);
+  transform-origin: 50% 100%;
 }
 
 .photo-face--back {

@@ -8,7 +8,7 @@ import Skills from './components/sections/Skills.jsx';
 import Contact from './components/sections/Contact.jsx';
 import ScrollProgress from './components/ui/ScrollProgress.jsx';
 import BackToTop from './components/ui/BackToTop.jsx';
-import CustomCursor from './components/ui/CustomCursor.jsx';
+import CursorFollower from './components/ui/CursorFollower.jsx';
 import { useMagnetic } from './hooks/useMagnetic.js';
 
 export default function App() {
@@ -43,7 +43,7 @@ export default function App() {
         <BackToTop />
       </div>
 
-      <CustomCursor />
+      <CursorFollower />
     </>
   );
 }

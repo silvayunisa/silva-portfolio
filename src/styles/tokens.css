@@ -17,7 +17,7 @@
      --tile-blue-*    "Something Blue" tiles (bg + frame)
      --tile-bay-*     "The Bay" tiles (bg + frame)
      --shadow-hard    the flat offset shadow under lifted tiles/buttons
-     --cursor         custom cursor colour
+     --cursor         pixel cursor fill (--cursor-edge = its outline)
 ========================================================= */
 :root {
   /* Brand palette */
@@ -57,6 +57,7 @@
   --btn-alt-edge: var(--brown);
 
   --cursor: var(--brown);
+  --cursor-edge: var(--cream);
   --progress: var(--brown);
 
   /* TYPOGRAPHY — Inter only (bundled, no Google Fonts request).
@@ -123,6 +124,7 @@
   --btn-alt-edge: var(--blue);
 
   --cursor: var(--bay);
+  --cursor-edge: var(--brown);
   --progress: var(--bay);
 
   color-scheme: dark;
