@@ -64,6 +64,13 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
   project `layout: 'full'` memenuhi satu baris.
+- **Interaksi per section** — kartu project/skills/contact miring 3D dengan
+  sorotan cahaya mengikuti mouse (`useCardTilt`); pita berjalan di antara
+  section yang ikut cepat saat di-scroll (`Ribbon.jsx`); navigator slide
+  "02 / 04" dengan tombol ↑/↓ di kiri bawah (`SlideNav.jsx`, desktop lebar);
+  konfeti mini saat stiker diklik; huruf judul section melompat saat di-hover;
+  deskripsi project muncul kata per kata, chip/tag/baris kontak muncul
+  berurutan (`RevealText.jsx`, `.stagger-item`).
 - **Pixel cursor** (`CursorFollower.jsx`, gaya versi lama) — panah pixel,
   jadi tangan pixel di atas elemen yang bisa diklik, mengecil saat ditekan.
   Warna: cokelat bergaris cream (terang), bay bergaris cokelat (gelap).

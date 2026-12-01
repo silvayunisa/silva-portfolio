@@ -55,6 +55,205 @@
   }
 }
 
+/* ---- 3D tilt + following light (useCardTilt) ---- */
+.projects-grid,
+.skills-groups,
+.contact .section-inner {
+  perspective: 1400px;
+}
+
+.project-card,
+.skills-group,
+.contact-frame {
+  isolation: isolate; /* keeps the light below the card's content */
+}
+
+.project-card::after,
+.skills-group::after,
+.contact-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 240px at var(--px, 50%) var(--py, 50%),
+    rgba(244, 241, 226, 0.75),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .project-card::after,
+:root[data-theme="dark"] .skills-group::after,
+:root[data-theme="dark"] .contact-frame::after {
+  background: radial-gradient(
+    circle 240px at var(--px, 50%) var(--py, 50%),
+    rgba(252, 230, 183, 0.12),
+    transparent 70%
+  );
+}
+
+.is-tilting::after {
+  opacity: 1;
+}
+
+/* ---- Ribbons (Ribbon component): scrolling washi tape between sections ---- */
+.ribbon {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 4rem);
+  margin: clamp(0.5rem, 2vh, 1.25rem) -2rem;
+  overflow: hidden;
+  rotate: var(--tilt);
+  background: var(--bay);
+  color: var(--brown);
+  border-block: var(--border) solid var(--brown);
+  box-shadow: 0 6px 0 var(--pop-shadow);
+  pointer-events: none;
+}
+
+.ribbon--blue {
+  background: var(--blue);
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.6rem 0 0.6rem 1.1rem;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ribbon-item svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+/* ---- Slide navigator (SlideNav component), desktop only ---- */
+.slide-nav {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background: var(--surface-raised);
+  border: var(--border) solid var(--line);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--pop-shadow);
+}
+
+.slide-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: var(--border) solid var(--brown);
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--brown);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), background-color var(--transition), opacity 0.2s ease;
+}
+
+.slide-nav-btn:last-child {
+  background: var(--bay);
+}
+
+.slide-nav-btn:hover:not(:disabled) {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.slide-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slide-nav-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  max-width: none;
+  overflow: hidden;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-nav-num {
+  display: inline-block;
+  font-size: 1.05rem;
+  animation: num-flip 0.5s var(--ease-spring);
+}
+
+.slide-nav-total {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.slide-nav-label {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: max-width 0.35s var(--ease-out), margin-left 0.35s var(--ease-out);
+}
+
+/* the section name slides out while the navigator is hovered */
+.slide-nav:hover .slide-nav-label,
+.slide-nav:focus-within .slide-nav-label {
+  max-width: 8rem;
+  margin-left: 0.5rem;
+}
+
+@keyframes num-flip {
+  from { transform: translateY(110%) rotate(8deg); opacity: 0; }
+}
+
+/* only where the side gutter is wide enough not to cover content */
+@media (max-width: 1299px), (hover: none) {
+  .slide-nav {
+    display: none;
+  }
+}
+
+/* ---- Sticker confetti (Sticker component) ---- */
+.confetti-piece {
+  position: fixed;
+  z-index: 1500;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--brown);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 /* ---- Section titles: letters rise in one after another ---- */
 .split-title.reveal {
   opacity: 1;
@@ -83,6 +282,18 @@
   top: 0;
   opacity: 1;
   rotate: 0deg;
+}
+
+/* hover a section title: each letter hops and tilts as the mouse passes */
+@media (hover: hover) and (pointer: fine) {
+  .split-letter {
+    transition: transform 0.5s var(--ease-spring), color 0.4s ease;
+  }
+  .split-title .split-letter:hover {
+    transform: translateY(-0.12em) rotate(-6deg);
+    color: var(--ink-soft);
+    transition-duration: 0.15s;
+  }
 }
 
 /* the section sticker drops in with its title */
