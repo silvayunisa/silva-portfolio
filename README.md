@@ -25,7 +25,7 @@ Butuh Node.js 20.19+ atau 22.12+. Kalau `npm install` menampilkan saran
 index.html               cangkang halaman + script mode gelap (harus tetap di sini)
 public/                  file yang ditayangkan apa adanya (foto, gambar, PDF, favicon)
 src/data/                SEMUA isi konten: profil, project, skills, menu
-src/components/layout/   Navbar, ThemeToggle, SkipLink, Intro (layar pembuka)
+src/components/layout/   Navbar (tombol tema di samping logo), ThemeToggle, SkipLink, Intro (layar pembuka)
 src/components/sections/ About, Projects, Skills, Contact
 src/components/projects/ ProjectCard (satu baris project), ProjectModal (popup View Details)
 src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CursorFollower,
@@ -47,14 +47,18 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   `#2D1B16`, tile `#3E261F` berbingkai biru/bay, teks cream, judul bay;
   stiker, badge, dan tombol tetap biru/bay dengan teks cokelat. Semua token
   ada di `src/styles/tokens.css`.
-- **Font** — Inter saja (judul besar, kapital, rapat).
+- **Font** — Inter untuk semua teks; nama besar di hero memakai Rubik Dirt
+  (`@fontsource/rubik-dirt`), alternatif open-source terdekat untuk
+  *Pacific Northwest Letters Rough*. Ganti lewat `--font-name` di tokens.css.
 - **Layar pembuka** (`Intro.jsx`) — ketuk 3 stiker (1-2-3) untuk membuka
   tirai, atau tombol Skip / Esc. Muncul sekali per tab (sessionStorage);
   hapus `intro-seen` di sessionStorage untuk melihatnya lagi.
 - **Stiker** (`Sticker.jsx`) — kotak kecil berbingkai dengan ikon; bergoyang
   pelan, wiggle saat hover, berputar saat diklik.
-- **About** — strip caption, tile nama dan tile foto berbingkai; bio, tombol,
-  dan ikon sosial tanpa kotak agar lega dibaca. Foto (`public/silva-profile.webp`,
+- **Ukuran** — setiap section minimal setinggi satu layar di bawah navbar
+  (`--nav-h`), jadi About tampil utuh tanpa terpotong di desktop.
+- **About** — panel biru lembut di kiri (nama, bio, tombol, ikon sosial,
+  tanpa kotak di dalamnya); foto di kanan langsung di atas latar, tanpa tile. Foto (`public/silva-profile.webp`,
   cutout berlatar transparan) bulat di atas siluet blob berlapis; klik foto =
   flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;

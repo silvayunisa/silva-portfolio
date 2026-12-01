@@ -39,12 +39,16 @@ export default function Navbar() {
   return (
     <header className={scrolled ? 'navbar is-scrolled' : 'navbar'}>
       <div className="nav-inner">
-        <a href="#about" className="nav-logo">
-          <span className="nav-logo-mark" aria-hidden="true">
-            <StickerIcon name="sparkle" />
-          </span>
-          {profile.logo}
-        </a>
+        <div className="nav-left">
+          <a href="#about" className="nav-logo">
+            <span className="nav-logo-mark" aria-hidden="true">
+              <StickerIcon name="sparkle" />
+            </span>
+            {profile.logo}
+          </a>
+          {/* Theme switch sits right after the logo, keeping the right side calm */}
+          <ThemeToggle />
+        </div>
 
         <div className={menuOpen ? 'nav-right is-open' : 'nav-right'}>
           <button
@@ -81,7 +85,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          <ThemeToggle />
         </div>
       </div>
     </header>
