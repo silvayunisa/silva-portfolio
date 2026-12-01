@@ -75,11 +75,9 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   konfeti mini saat stiker diklik; huruf judul section melompat saat di-hover;
   deskripsi project muncul kata per kata, chip/tag/baris kontak muncul
   berurutan (`RevealText.jsx`, `.stagger-item`).
-- **Ganti tema = balik lembar buku** — tombol dark/light memakai View
-  Transitions API: ke dark, lembar terang ditarik ke kiri seperti membalik
-  halaman; ke light, lembar terang ditarik kembali menutupi halaman gelap
-  (`useTheme.js`, `effects.css`). Browser tanpa dukungan atau pengguna
-  *reduced motion* mendapat transisi warna biasa.
+- **Ikon tab browser** — stiker "S" dalam palet baru (`public/favicon*.svg`,
+  PNG, ICO). Ikut berganti dengan tema: bay + "S" cokelat (light), cokelat +
+  "S" bay (dark).
 - **Pixel cursor** (`CursorFollower.jsx`, gaya versi lama) — panah pixel,
   jadi tangan pixel di atas elemen yang bisa diklik, mengecil saat ditekan.
   Warna: cokelat bergaris cream (terang), bay bergaris cokelat (gelap).

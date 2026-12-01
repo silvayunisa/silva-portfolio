@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react';
-import { flushSync } from 'react-dom';
 
 // Light/dark mode.
 //
@@ -21,33 +20,19 @@ const fadeColors = () => {
   fadeTimer = setTimeout(() => root.classList.remove('theme-fade'), FADE_MS);
 };
 
-// Switching theme turns the page like a sheet of a book (View Transitions
-// API, styles in effects.css): to dark, the light page is pulled over to the
-// left, revealing the dark one; back to light, the light page is pulled back
-// over the top. Browsers without View Transitions, or visitors who prefer
-// reduced motion, get the quick colour crossfade instead.
-const canTurnPage = () =>
-  typeof document.startViewTransition === 'function' &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The browser-tab icon follows the theme too: a Bay sticker with a brown
+// "S" by day, a brown one with a Bay "S" at night (public/favicon*.svg).
+// index.html sets the right one before the first paint.
+const setFavicon = (dark) => {
+  const link = document.getElementById('favicon-svg');
+  if (link) link.setAttribute('href', dark ? '/favicon-dark.svg' : '/favicon.svg');
+};
 
 export function useTheme() {
   const [isDark, setIsDark] = useState(isDarkNow);
 
   const toggle = useCallback(() => {
     const nextDark = !isDarkNow();
-
-    if (canTurnPage()) {
-      const root = document.documentElement;
-      const turn = nextDark ? 'page-turn--forward' : 'page-turn--back';
-      root.classList.add('page-turn', turn);
-      // flushSync: React must paint the new icon before the "after" snapshot.
-      const transition = document.startViewTransition(() =>
-        flushSync(() => applyTheme(nextDark, setIsDark))
-      );
-      transition.finished.finally(() => root.classList.remove('page-turn', turn));
-      return;
-    }
-
     fadeColors();
     applyTheme(nextDark, setIsDark);
   }, []);
@@ -55,13 +40,15 @@ export function useTheme() {
   return { isDark, toggle };
 }
 
-// Flips <html data-theme>, remembers the choice and updates the button.
+// Flips <html data-theme>, swaps the tab icon, remembers the choice and
+// updates the button.
 function applyTheme(nextDark, setIsDark) {
   if (nextDark) {
     document.documentElement.setAttribute('data-theme', 'dark');
   } else {
     document.documentElement.removeAttribute('data-theme');
   }
+  setFavicon(nextDark);
 
   try {
     localStorage.setItem('theme', nextDark ? 'dark' : 'light');

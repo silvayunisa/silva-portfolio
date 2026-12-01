@@ -6,11 +6,12 @@
   <title>Silva Yunisa Portfolio</title>
   <meta name="description" content="Personal biography and portfolio of Silva Yunisa, a Computer Science student exploring UI/UX, data analytics, web development and creative design.">
 
-  <!-- Favicon / browser tab icon (files live in /public) -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- Favicon / browser tab icon (files live in /public).
+       The SVG comes last so browsers that support it prefer it over the
+       ICO fallback; its href is switched to /favicon-dark.svg in dark mode
+       (script below on load, useTheme.js on toggle). -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Applies a saved/system dark-mode preference before the page paints,
@@ -25,6 +26,8 @@
         var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
           document.documentElement.setAttribute('data-theme', 'dark');
+          // tab icon to match (swapped again by useTheme on toggle)
+          document.getElementById('favicon-svg').setAttribute('href', '/favicon-dark.svg');
         }
       } catch (e) {
         /* localStorage unavailable (e.g. private browsing) — defaults to light mode */
