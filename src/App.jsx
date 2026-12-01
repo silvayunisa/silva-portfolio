@@ -9,15 +9,9 @@ import Contact from './components/sections/Contact.jsx';
 import ScrollProgress from './components/ui/ScrollProgress.jsx';
 import BackToTop from './components/ui/BackToTop.jsx';
 import CursorFollower from './components/ui/CursorFollower.jsx';
-import Ribbon from './components/ui/Ribbon.jsx';
+import PaperTear from './components/ui/PaperTear.jsx';
 import SlideNav from './components/ui/SlideNav.jsx';
 import { useMagnetic } from './hooks/useMagnetic.js';
-import { skillGroups } from './data/skills.js';
-import { profile } from './data/profile.js';
-
-// Words for the scrolling ribbons, taken from content already on the page.
-const skillWords = skillGroups.flatMap((group) => group.items.map((item) => item.label));
-const noteWords = profile.heroNotes;
 
 export default function App() {
   // Buttons, social icons and skill chips lean toward the mouse when it gets close.
@@ -43,11 +37,11 @@ export default function App() {
         <main id="main">
           <About />
           <Projects />
-          <Ribbon items={skillWords} tone="bay" tilt="-1.6deg" />
+          <PaperTear back="blue" front="bay" seed={7} tilt="-1deg" />
           <Skills />
         </main>
 
-        <Ribbon items={noteWords} tone="blue" tilt="1.2deg" speed={0.45} reverse />
+        <PaperTear back="bay" front="blue" seed={21} tilt="0.8deg" />
         <Contact />
 
         <SlideNav />

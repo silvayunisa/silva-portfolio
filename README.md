@@ -67,8 +67,10 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
 - **Interaksi per section** — kartu project: sudut kertas terlipat (page
   curl) dan coretan tangan di bawah judul saat hover; kotak Skills dan
   Contact: selotip washi muncul di pojok saat hover (di HP saat masuk layar);
-  pita berjalan di antara
-  section yang ikut cepat saat di-scroll (`Ribbon.jsx`); navigator slide
+  pembatas sobekan kertas dua
+  lapis di antara section yang terbuka dari kiri ke kanan saat di-scroll,
+  dengan parallax kecil dan gerigi yang terangkat di dekat kursor
+  (`PaperTear.jsx`); navigator slide
   "02 / 04" dengan tombol ↑/↓ di kiri bawah (`SlideNav.jsx`, desktop lebar);
   konfeti mini saat stiker diklik; huruf judul section melompat saat di-hover;
   deskripsi project muncul kata per kata, chip/tag/baris kontak muncul

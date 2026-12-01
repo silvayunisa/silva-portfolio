@@ -228,53 +228,56 @@
   }
 }
 
-/* ---- Ribbons (Ribbon component): scrolling washi tape between sections ---- */
-.ribbon {
+/* ---- Torn-paper dividers (PaperTear component) ----
+   Two torn strips, one behind the other. --p-back / --p-front (0..1, set
+   on scroll) open each strip from left to right; --py-* is the parallax. */
+.tear {
+  --p-back: 1;
+  --p-front: 1;
   position: relative;
   z-index: 1;
   width: calc(100% + 4rem);
-  margin: clamp(0.5rem, 2vh, 1.25rem) -2rem;
-  overflow: hidden;
+  height: 78px;
+  margin: clamp(0.75rem, 3vh, 1.75rem) -2rem;
   rotate: var(--tilt);
-  background: var(--bay);
-  color: var(--brown);
-  border-block: var(--border) solid var(--brown);
-  box-shadow: 0 6px 0 var(--pop-shadow);
-  pointer-events: none;
 }
 
-.ribbon--blue {
-  background: var(--blue);
+.tear-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 rgba(81, 50, 41, 0.18));
+  will-change: transform, clip-path;
 }
 
-.ribbon-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
+:root[data-theme="dark"] .tear-layer {
+  filter: drop-shadow(0 4px 0 rgba(23, 13, 10, 0.6));
 }
 
-.ribbon-group {
-  display: flex;
-  flex-shrink: 0;
+.tear-layer--back {
+  top: 0;
+  height: 60px;
+  translate: 0 var(--py-back, 0px);
+  clip-path: inset(-40px calc((1 - var(--p-back)) * 100%) -40px 0);
 }
 
-.ribbon-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 0.6rem 0 0.6rem 1.1rem;
-  font-size: clamp(0.8rem, 1.2vw, 1rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.tear-layer--front {
+  top: 20px;
+  height: 56px;
+  translate: 0 var(--py-front, 0px);
+  clip-path: inset(-40px calc((1 - var(--p-front)) * 100%) -40px 0);
 }
 
-.ribbon-item svg {
-  width: 1em;
-  height: 1em;
-  fill: currentColor;
+.tear-layer path {
+  stroke: var(--brown);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
+
+.tear-fill--blue { fill: var(--blue); }
+.tear-fill--bay  { fill: var(--bay); }
 
 /* ---- Slide navigator (SlideNav component), desktop only ---- */
 .slide-nav {
