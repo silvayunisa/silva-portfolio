@@ -95,12 +95,12 @@ html.is-intro .hero-notes {
 }
 
 /* ---- Name ----
-   Rubik Dirt: a rounded display sans with a worn, printed texture — the
-   closest open-source match to "Pacific Northwest Letters Rough". It has a
-   single weight, so no font-weight here; a little tracking keeps it airy. */
+   Cabin Sketch (bold): a hand-sketched, hatched display sans with a rough
+   vintage feel. Only the 700 weight is bundled (main.jsx); a little
+   tracking keeps it airy. */
 .hero-name {
   font-family: var(--font-name);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-hero);
   line-height: 1.02;
   letter-spacing: 0.02em;

@@ -47,9 +47,8 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   `#2D1B16`, tile `#3E261F` berbingkai biru/bay, teks cream, judul bay;
   stiker, badge, dan tombol tetap biru/bay dengan teks cokelat. Semua token
   ada di `src/styles/tokens.css`.
-- **Font** — Inter untuk semua teks; nama besar di hero memakai Rubik Dirt
-  (`@fontsource/rubik-dirt`), alternatif open-source terdekat untuk
-  *Pacific Northwest Letters Rough*. Ganti lewat `--font-name` di tokens.css.
+- **Font** — Inter untuk semua teks; nama besar di hero memakai Cabin Sketch
+  Bold (`@fontsource/cabin-sketch`), font display bergaya sketsa kasar. Ganti lewat `--font-name` di tokens.css.
 - **Layar pembuka** (`Intro.jsx`) — ketuk 3 stiker (1-2-3) untuk membuka
   tirai, atau tombol Skip / Esc. Muncul sekali per tab (sessionStorage);
   hapus `intro-seen` di sessionStorage untuk melihatnya lagi.
