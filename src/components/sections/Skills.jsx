@@ -34,8 +34,8 @@ export default function Skills() {
                   <h3 className="skills-group-title">{group.title}</h3>
                 </div>
                 <ul className="skills-list">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
+                  {group.items.map((item, i) => (
+                    <li key={item.label} className="stagger-item" style={{ '--i': i + 1 }}>
                       <a href={item.href} className="skill-tag" target="_blank" rel="noopener">
                         {item.label}
                       </a>

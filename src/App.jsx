@@ -9,6 +9,8 @@ import Contact from './components/sections/Contact.jsx';
 import ScrollProgress from './components/ui/ScrollProgress.jsx';
 import BackToTop from './components/ui/BackToTop.jsx';
 import CursorFollower from './components/ui/CursorFollower.jsx';
+import StitchLine from './components/ui/StitchLine.jsx';
+import SlideNav from './components/ui/SlideNav.jsx';
 import { useMagnetic } from './hooks/useMagnetic.js';
 
 export default function App() {
@@ -35,11 +37,14 @@ export default function App() {
         <main id="main">
           <About />
           <Projects />
+          <StitchLine seed={1} />
           <Skills />
         </main>
 
+        <StitchLine seed={4} />
         <Contact />
 
+        <SlideNav />
         <BackToTop />
       </div>
 

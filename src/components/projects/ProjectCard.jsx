@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import Reveal from '../ui/Reveal.jsx';
 import Sticker from '../ui/Sticker.jsx';
+import RevealText from '../ui/RevealText.jsx';
 
 // One project tile in the bento grid. Everything shown comes from the
 // project object in src/data/projects.js — nothing is written here.
@@ -39,25 +40,40 @@ export default function ProjectCard({ project, index, onOpen }) {
 
       <div className="project-head">
         <p className="project-category">{category}</p>
-        <h3 className="project-name">{name}</h3>
+        <h3 className="project-name">
+          {name}
+          {/* Hand-drawn double scribble that draws itself under the title on hover */}
+          <svg className="project-scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 11 C 48 5, 92 15, 140 9 S 236 5, 297 10" pathLength="1" />
+            <path d="M14 19 C 70 13, 130 22, 186 16 S 262 14, 290 17" pathLength="1" />
+          </svg>
+        </h3>
       </div>
 
       <div className="project-body">
-        <p className="project-desc">{description}</p>
+        <p className="project-desc">
+          <RevealText>{description}</RevealText>
+        </p>
 
-        {meta && <p className="project-meta">{metaBold ? <strong>{meta}</strong> : meta}</p>}
+        {meta && (
+          <p className="project-meta stagger-item" style={{ '--i': 2 }}>
+            {metaBold ? <strong>{meta}</strong> : meta}
+          </p>
+        )}
 
         {highlights && (
           <ul className="project-highlights">
-            {highlights.map((item) => (
-              <li key={item}>{item}</li>
+            {highlights.map((item, i) => (
+              <li key={item} className="stagger-item" style={{ '--i': i + 3 }}>
+                {item}
+              </li>
             ))}
           </ul>
         )}
 
         <ul className="project-tags">
-          {tags.map((tag) => (
-            <li key={tag} className="tag">
+          {tags.map((tag, i) => (
+            <li key={tag} className="tag stagger-item" style={{ '--i': i + 4 }}>
               {tag}
             </li>
           ))}

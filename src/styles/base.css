@@ -73,21 +73,9 @@ img {
   padding: var(--section-padding-y) var(--section-padding-x);
 }
 
-/* Every section is (at least) one full screen under the navbar, with its
-   content centred, so each one reads as its own "slide". */
-.projects,
-.skills,
-.contact {
-  min-height: calc(100svh - var(--nav-h));
-  display: flex;
-  align-items: center;
-}
-
-.projects > .section-inner,
-.skills > .section-inner,
-.contact > .section-inner {
-  width: 100%;
-}
+/* About fills the first screen (about.css). The other sections size to
+   their content with the same vertical rhythm, so there are no big empty
+   gaps between them; each still "arrives" with its own reveal animation. */
 
 /* ---- Bento tiles ----
    Every card / panel is a tile: bold frame, rounded corners, and a

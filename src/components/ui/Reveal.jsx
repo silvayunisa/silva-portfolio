@@ -34,7 +34,7 @@ function observe(element, onVisible) {
           sharedObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -5% 0px' }
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' }
     );
   }
   callbacks.set(element, onVisible);

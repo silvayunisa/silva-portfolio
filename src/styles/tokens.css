@@ -86,7 +86,7 @@
   --space-xl: 6rem;
   --gap: 14px; /* bento gutter */
 
-  --section-padding-y: clamp(2.5rem, 7vh, 4rem);
+  --section-padding-y: clamp(2.5rem, 6vh, 3.5rem);
   --section-padding-x: clamp(1rem, 4vw, 2.5rem);
   --max-width: 1160px;
   --nav-h: 64px; /* real navbar height: sections fit exactly beneath it */

@@ -62,6 +62,43 @@ export function StickerIcon({ name }) {
   );
 }
 
+// A tiny burst of paper bits from the sticker's centre (skipped with
+// reduced motion). Pieces are plain DOM nodes animated with the Web
+// Animations API and removed when they land.
+const CONFETTI = ['#D8EBF9', '#FCE6B7', '#513229', '#F4F1E2'];
+
+function burst(el) {
+  if (!el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = el.getBoundingClientRect();
+  const cx = box.left + box.width / 2;
+  const cy = box.top + box.height / 2;
+  for (let i = 0; i < 10; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${cx}px`;
+    piece.style.top = `${cy}px`;
+    piece.style.background = CONFETTI[i % CONFETTI.length];
+    if (i % 3 === 0) piece.style.borderRadius = '50%';
+    document.body.appendChild(piece);
+    const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
+    const dist = 38 + Math.random() * 42;
+    piece
+      .animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.6) rotate(0deg)', opacity: 1 },
+          {
+            transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${
+              Math.sin(angle) * dist + 18
+            }px)) scale(1) rotate(${Math.random() * 360}deg)`,
+            opacity: 0,
+          },
+        ],
+        { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }
+      )
+      .finished.then(() => piece.remove(), () => piece.remove());
+  }
+}
+
 export default function Sticker({
   icon = 'sparkle',
   tone = 'blue',
@@ -83,6 +120,7 @@ export default function Sticker({
       void inner.offsetWidth; // restart the animation if it is still running
       inner.classList.add('is-pop');
     }
+    burst(e.currentTarget);
     onClick?.(e);
   };
 
