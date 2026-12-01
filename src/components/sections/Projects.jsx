@@ -24,25 +24,55 @@ export default function Projects() {
     triggerRef.current?.focus();
   }, []);
 
-  // Touch screens have no hover, so the project row in the middle of the
-  // screen gets the "hover" look as you scroll (data-centered, see effects.css).
+  // As you scroll, ONE project card at a time gets the "active" look
+  // (lifted, corner curled, title scribbled — data-centered, see
+  // effects.css), on phones and desktop alike:
+  // - the card crossing the middle line of the screen is the active one;
+  // - when several cards sit side by side in that row (desktop grid), the
+  //   highlight walks from left to right as you scroll through the row.
   useEffect(() => {
-    if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) {
-      return undefined;
-    }
-    const rows = document.querySelectorAll('#projects .project-card');
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.setAttribute('data-centered', '');
-          else entry.target.removeAttribute('data-centered');
-        }),
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-    rows.forEach((row) => observer.observe(row));
+    const cards = [...document.querySelectorAll('#projects .project-card')];
+    if (!cards.length) return undefined;
+    let frame = 0;
+    let active = null;
+
+    const pick = () => {
+      frame = 0;
+      const mid = window.innerHeight / 2;
+      const row = cards
+        .map((card) => ({ card, box: card.getBoundingClientRect() }))
+        .filter(({ box }) => box.top <= mid && box.bottom >= mid)
+        .sort((a, b) => a.box.left - b.box.left);
+
+      let next = null;
+      if (row.length === 1) {
+        next = row[0].card;
+      } else if (row.length > 1) {
+        const top = Math.min(...row.map(({ box }) => box.top));
+        const bottom = Math.max(...row.map(({ box }) => box.bottom));
+        const progress = (mid - top) / Math.max(bottom - top, 1);
+        next = row[Math.min(row.length - 1, Math.floor(progress * row.length))].card;
+      }
+
+      if (next !== active) {
+        active?.removeAttribute('data-centered');
+        next?.setAttribute('data-centered', '');
+        active = next;
+      }
+    };
+
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(pick);
+    };
+
+    pick();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
     return () => {
-      observer.disconnect();
-      rows.forEach((row) => row.removeAttribute('data-centered'));
+      window.removeEventListener('scroll', request);
+      window.removeEventListener('resize', request);
+      if (frame) cancelAnimationFrame(frame);
+      cards.forEach((card) => card.removeAttribute('data-centered'));
     };
   }, []);
 
