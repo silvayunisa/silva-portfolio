@@ -73,6 +73,22 @@ img {
   padding: var(--section-padding-y) var(--section-padding-x);
 }
 
+/* Every section is (at least) one full screen under the navbar, with its
+   content centred, so each one reads as its own "slide". */
+.projects,
+.skills,
+.contact {
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+}
+
+.projects > .section-inner,
+.skills > .section-inner,
+.contact > .section-inner {
+  width: 100%;
+}
+
 /* ---- Bento tiles ----
    Every card / panel is a tile: bold frame, rounded corners, and a
    background from the Blue / Bay / plain family. The frame colour is also
@@ -106,8 +122,8 @@ img {
 .section-head {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  margin-bottom: var(--space-md);
+  gap: 0.75rem;
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
 }
 
 .section-title {
@@ -126,7 +142,7 @@ img {
   font-weight: 650;
   font-size: var(--fs-small);
   letter-spacing: 0.01em;
-  padding: 0.85rem 1.5rem;
+  padding: 0.72rem 1.3rem;
   border-radius: 999px;
   border: var(--border) solid var(--btn-edge);
   box-shadow: 0 0 0 var(--shadow-hard);

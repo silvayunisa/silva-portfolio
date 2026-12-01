@@ -5,7 +5,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 12px var(--section-padding-x) 0;
+  padding: 10px var(--section-padding-x) 0;
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -30,7 +30,7 @@
   justify-content: space-between;
   gap: var(--space-sm);
   position: relative;
-  padding: 0.55rem 0.6rem 0.55rem 1.1rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.45rem;
   background: var(--surface-raised);
   border: var(--border) solid var(--line);
   border-radius: 999px;
@@ -41,39 +41,21 @@
   box-shadow: 4px 4px 0 var(--shadow-hard);
 }
 
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .nav-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--heading);
-}
-
-.nav-logo-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: var(--border) solid var(--brown);
-  border-radius: 9px;
-  background: var(--bay);
-  color: var(--brown);
-  transform: rotate(-8deg);
-  transition: transform 0.5s var(--ease-spring), background-color var(--transition);
-}
-
-.nav-logo-mark svg {
-  width: 60%;
-  height: 60%;
-  fill: currentColor;
-}
-
-.nav-logo:hover .nav-logo-mark {
-  transform: rotate(172deg) scale(1.08);
-  background: var(--blue);
 }
 
 .nav-right {
@@ -92,7 +74,7 @@
   font-weight: 600;
   font-size: var(--fs-small);
   color: var(--ink);
-  padding: 0.45rem 0.95rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition),
@@ -119,8 +101,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0 10px;
   border: var(--border) solid var(--brown);
   border-radius: 12px;
@@ -149,8 +131,8 @@
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   border: var(--border) solid var(--brown);
   border-radius: 12px;

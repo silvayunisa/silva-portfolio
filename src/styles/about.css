@@ -1,30 +1,34 @@
 /* =========================================================
-   HERO / ABOUT — editorial bento
-   Kept calm on purpose: only the name (Bay) and the photo (Blue) are
-   framed tiles. The bio, buttons and socials sit on open space with
-   generous whitespace so the text is easy to read. Grid areas are set
-   per screen size in responsive.css.
+   HERO / ABOUT
+   Fills exactly one screen under the navbar, so the visitor sees the
+   whole About section at once. Text (name, bio, buttons, socials) and the
+   round photo share ONE soft Something Blue box, with no inner boxes.
+   Per-size rules live in responsive.css.
 ========================================================= */
+.about--landing {
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+}
+
 .about--landing .section-inner {
-  padding-top: 1.25rem;
-  padding-bottom: var(--space-md);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(0.75rem, 2vh, 1.25rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
 }
 
-.hero-frame {
-  padding: 0;
-}
-
-/* Caption strip ("2040 PORTFOLIO ..." in the reference) */
+/* Caption strip along the top */
 .hero-notes {
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
-  padding: 0.4rem 0.2rem 0.9rem;
-  font-size: var(--fs-tiny);
+  padding: 0 0.25rem clamp(1.1rem, 2.6vh, 1.6rem);
+  font-size: 0.72rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--ink-soft);
   animation: hero-fade 0.8s ease 0.5s both;
 }
 
@@ -37,44 +41,30 @@
 }
 
 .about-grid {
+  flex: 1;
   display: grid;
-  gap: var(--gap);
-  column-gap: clamp(1rem, 2vw, 1.5rem);
-  row-gap: 0;
-  grid-template-columns: auto minmax(0, 1fr) minmax(300px, 0.8fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "name    name    photo"
-    "bio     bio     photo"
-    "actions socials photo";
-  min-height: calc(100svh - var(--nav-h) - 7rem);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  grid-template-areas: "panel photo";
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: stretch;
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--hero-panel-bg);
+  border: 1.5px solid var(--hero-panel-edge);
+  border-radius: var(--radius-lg);
+  animation: tile-in 0.9s var(--ease-out) both;
 }
 
-.hero-tile--name    { grid-area: name; }
-.hero-tile--photo   { grid-area: photo; }
-.hero-tile--bio     { grid-area: bio; }
-.hero-tile--actions { grid-area: actions; }
-.hero-tile--socials { grid-area: socials; }
+html.is-intro .about-grid {
+  animation-play-state: paused;
+}
+
+.hero-panel { grid-area: panel; }
+.hero-photo { grid-area: photo; }
 
 .hero-tile {
-  padding: clamp(1.1rem, 2.2vw, 2rem);
   animation: tile-in 0.9s var(--ease-out) both;
   animation-delay: var(--d, 0s);
-  transition: box-shadow 0.3s var(--ease-out), translate 0.3s var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-tile--name:hover {
-    translate: -3px -3px;
-    box-shadow: 6px 6px 0 var(--tile-edge);
-  }
-}
-
-/* The open (unframed) parts of the hero */
-.hero-tile--bio,
-.hero-tile--actions,
-.hero-tile--socials {
-  padding-inline: clamp(0.25rem, 1vw, 0.75rem);
 }
 
 @keyframes tile-in {
@@ -100,18 +90,24 @@ html.is-intro .hero-notes {
   animation-play-state: paused;
 }
 
-/* ---- Name ---- */
-.hero-tile--name {
+/* ---- Text column (inside the blue box) ---- */
+.hero-panel {
   display: flex;
-  align-items: flex-end;
-  min-height: 12rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.1rem, 2.6vh, 1.75rem);
 }
 
+/* ---- Name ----
+   Cabin Sketch (bold): a hand-sketched, hatched display sans with a rough
+   vintage feel. Only the 700 weight is bundled (main.jsx); a little
+   tracking keeps it airy. */
 .hero-name {
+  font-family: var(--font-name);
+  font-weight: 700;
   font-size: var(--fs-hero);
-  font-weight: 650;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
   color: var(--heading);
   translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -5px);
   transition: translate 0.5s var(--ease-out);
@@ -163,32 +159,36 @@ html.is-intro .hero-notes {
   35%      { top: -0.18em; }
 }
 
+/* pinned on the top edge of the blue box, poking out like a sticker */
 .hero-sticker--name {
   position: absolute;
-  top: clamp(0.9rem, 2vw, 1.5rem);
-  right: clamp(0.9rem, 2vw, 1.5rem);
-  --size: 52px;
+  z-index: 2;
+  top: -16px;
+  left: clamp(1.5rem, 3vw, 2.5rem);
+  --size: 44px;
   --rot: 8deg;
 }
 
 /* ---- Bio ---- */
-.about-bio {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: clamp(2rem, 4.5vh, 3.25rem) clamp(1.5rem, 3vh, 2.25rem);
-}
-
 .about-bio p {
-  max-width: 34em;
-  font-size: clamp(1.15rem, 1.35vw, 1.3rem);
-  line-height: 1.8;
+  max-width: 36em;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  line-height: 1.75;
   color: var(--ink);
 }
 
 .about-bio p + p {
-  margin-top: 1.25rem;
+  margin-top: 0.9rem;
   color: var(--ink-soft);
+}
+
+/* Button on top, the social icons right below it */
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 0.25rem;
 }
 
 /* ---- Buttons ---- */
@@ -196,8 +196,7 @@ html.is-intro .hero-notes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  padding-block: 0.5rem 0.25rem;
+  gap: 0.65rem;
 }
 
 /* ---- Social icons ---- */
@@ -205,15 +204,14 @@ html.is-intro .hero-notes {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.6rem;
-  padding-block: 0.5rem 0.25rem;
+  gap: 0.5rem;
 }
 
 .social-icon {
   display: inline-grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border: var(--border) solid var(--brown);
   border-radius: 12px;
   background: var(--blue);
@@ -224,7 +222,7 @@ html.is-intro .hero-notes {
 }
 
 .social-icon:nth-child(2) {
-  background: var(--surface-raised);
+  background: var(--cream);
 }
 
 :root[data-theme="dark"] .social-icon:nth-child(2) {
@@ -248,17 +246,17 @@ html.is-intro .hero-notes {
   box-shadow: 0 0 0 var(--brown);
 }
 
-/* ---- Photo tile: round portrait with layered silhouettes ---- */
-.hero-tile--photo {
+/* ---- Photo: round portrait with layered silhouettes, no tile ---- */
+.hero-photo {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .about-photo-wrap {
+  --photo-radius: 20px;
   width: 100%;
-  max-width: 330px;
+  max-width: min(310px, 42vh);
   perspective: 1100px;
 }
 
@@ -267,70 +265,63 @@ html.is-intro .hero-notes {
   --tilt-y: 0deg;
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   transform-style: preserve-3d;
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 8px);
   transition: transform 0.35s var(--ease-out), translate 0.5s var(--ease-out);
 }
 
-/* Two organic blobs (Bay + Blue, framed) peeking out behind the photo,
-   slowly morphing, plus a dashed orbit ring. */
+/* Two layered cards (Bay + Blue, framed) stacked behind the photo like
+   a scrapbook, swaying gently, plus a dashed outline. */
 .photo-blob {
   position: absolute;
-  inset: -9%;
+  inset: 0;
   border: var(--border) solid var(--brown);
+  border-radius: var(--photo-radius);
   pointer-events: none;
 }
 
 .photo-blob--bay {
   background: var(--bay);
-  border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
-  translate: -7% -4%;
-  rotate: -8deg;
-  animation: blob-morph 11s ease-in-out infinite;
+  translate: -6% -3%;
+  rotate: -7deg;
+  animation: card-sway 9s ease-in-out infinite;
 }
 
 .photo-blob--blue {
-  inset: -4%;
-  background: var(--blue);
-  border-radius: 42% 58% 38% 62% / 58% 40% 60% 42%;
-  translate: 7% 6%;
-  rotate: 12deg;
-  animation: blob-morph 13s ease-in-out infinite reverse;
+  background-color: var(--blue);
+  translate: 6% 4%;
+  rotate: 6deg;
+  animation: card-sway 11s ease-in-out infinite reverse;
 }
 
-/* On the Blue tile, a dotted texture keeps the second layer readable */
-.hero-tile--photo .photo-blob--blue {
+/* a dotted texture on the second layer */
+.photo-blob--blue {
   background-image: radial-gradient(rgba(81, 50, 41, 0.28) 1.3px, transparent 1.4px);
   background-size: 12px 12px;
 }
 
 .photo-orbit {
   position: absolute;
-  inset: -16%;
+  inset: -7% -8%;
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
-  animation: orbit-spin 40s linear infinite;
+  border-radius: calc(var(--photo-radius) + 8px);
+  rotate: 2deg;
   pointer-events: none;
 }
 
-@keyframes blob-morph {
-  0%, 100% { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
-  33%      { border-radius: 40% 60% 45% 55% / 60% 38% 62% 40%; }
-  66%      { border-radius: 52% 48% 62% 38% / 42% 60% 40% 58%; }
+@keyframes card-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(2.5deg); }
 }
 
-@keyframes orbit-spin {
-  to { rotate: 360deg; }
-}
-
-/* The photo itself: perfectly round on every screen; clickable 3D flip */
+/* The photo itself: a rounded square-cornered card (4:5); clickable 3D flip */
 .about-photo-card {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--photo-radius);
   cursor: pointer;
   perspective: 1000px;
   outline-offset: 6px;
@@ -360,7 +351,7 @@ html.is-intro .hero-notes {
 .photo-face {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  border-radius: var(--photo-radius);
   overflow: hidden;
   border: var(--border) solid var(--brown);
   box-shadow: 0 18px 40px -22px rgba(81, 50, 41, 0.55);
@@ -369,7 +360,7 @@ html.is-intro .hero-notes {
 }
 
 /* The photo is a cut-out (transparent background), set on a soft cream
-   glow, so there is no white "pas foto" box inside the circle. */
+   glow, so there is no plain white background behind it. */
 .photo-face--front {
   background:
     radial-gradient(circle at 50% 38%, var(--cream) 0 34%, transparent 70%),
@@ -380,9 +371,7 @@ html.is-intro .hero-notes {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0%;
-  transform: translateY(4%) scale(1.04);
-  transform-origin: 50% 100%;
+  object-position: 50% 100%;
 }
 
 .photo-face--back {
@@ -392,7 +381,7 @@ html.is-intro .hero-notes {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 18%;
+  padding: 12%;
   text-align: center;
   background:
     radial-gradient(circle at 30% 25%, rgba(244, 241, 226, 0.65), transparent 55%),
@@ -426,8 +415,8 @@ html.is-intro .hero-notes {
 /* Small "flip me" badge on the photo's edge */
 .photo-flip-hint {
   position: absolute;
-  left: 6%;
-  bottom: 4%;
+  left: -14px;
+  bottom: 10%;
   z-index: 3;
   display: grid;
   place-items: center;
@@ -457,6 +446,6 @@ html.is-intro .hero-notes {
   --size: clamp(40px, 4vw, 52px);
 }
 
-.photo-sticker--a { top: -6%;  left: -4%;   --rot: -12deg; --d: 0.4s; }
-.photo-sticker--b { top: 4%;   right: -8%;  --rot: 10deg;  --d: 1.2s; }
-.photo-sticker--c { bottom: -4%; right: 6%; --rot: -4deg;  --d: 2s; }
+.photo-sticker--a { top: -5%;   left: -10%;  --rot: -12deg; --d: 0.4s; }
+.photo-sticker--b { top: 12%;   right: -12%; --rot: 10deg;  --d: 1.2s; }
+.photo-sticker--c { bottom: -5%; right: -6%; --rot: -4deg;  --d: 2s; }

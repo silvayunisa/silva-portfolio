@@ -44,6 +44,10 @@
   --tile-plain-bg: var(--surface-raised);
   --tile-plain-edge: var(--brown);
 
+  /* About: the soft blue panel behind the text */
+  --hero-panel-bg: var(--blue);
+  --hero-panel-edge: transparent;
+
   --shadow-hard: var(--brown);
   --pop-shadow: var(--brown); /* small offset shadow under stickers/sticker-buttons */
   --overlay: rgba(81, 50, 41, 0.45);
@@ -64,13 +68,15 @@
      Titles: big, uppercase, tight tracking, editorial. */
   --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* The big name only: rugged vintage display (bundled via @fontsource) */
+  --font-name: 'Cabin Sketch', 'Inter Variable', system-ui, sans-serif;
 
-  --fs-hero: clamp(2.9rem, 5.4vw, 5.6rem);
-  --fs-h2: clamp(2.4rem, 5.2vw, 4.4rem);
-  --fs-lead: 1.15rem;
-  --fs-body: 1.0625rem;
-  --fs-small: 0.92rem;
-  --fs-tiny: 0.8rem;
+  --fs-hero: clamp(2.6rem, 4.9vw, 4.7rem);
+  --fs-h2: clamp(2rem, 3.6vw, 3.1rem);
+  --fs-lead: 1.05rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
 
   /* SPACING */
   --space-xs: 0.5rem;
@@ -80,16 +86,16 @@
   --space-xl: 6rem;
   --gap: 14px; /* bento gutter */
 
-  --section-padding-y: 4.5rem;
-  --section-padding-x: clamp(1rem, 4vw, 3rem);
-  --max-width: 1280px;
-  --nav-h: 88px;
+  --section-padding-y: clamp(2.5rem, 7vh, 4rem);
+  --section-padding-x: clamp(1rem, 4vw, 2.5rem);
+  --max-width: 1160px;
+  --nav-h: 64px; /* real navbar height: sections fit exactly beneath it */
 
   /* SHAPE & MOTION */
   --border: 2px;
   --radius-sm: 10px;
   --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-lg: 26px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --transition: 0.25s ease;
@@ -111,6 +117,9 @@
   --tile-bay-edge: var(--bay);
   --tile-plain-bg: var(--brown-card);
   --tile-plain-edge: rgba(244, 241, 226, 0.45);
+
+  --hero-panel-bg: var(--brown-card);
+  --hero-panel-edge: rgba(216, 235, 249, 0.55);
 
   --shadow-hard: #1E120E;
   --pop-shadow: #170D0A;

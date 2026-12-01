@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { profile } from '../../data/profile.js';
 import { navLinks } from '../../data/nav.js';
 import ThemeToggle from './ThemeToggle.jsx';
-import { StickerIcon } from '../ui/Sticker.jsx';
 import { useActiveSection } from '../../hooks/useActiveSection.js';
 import { useScrolledPast } from '../../hooks/useScroll.js';
 
@@ -39,12 +38,13 @@ export default function Navbar() {
   return (
     <header className={scrolled ? 'navbar is-scrolled' : 'navbar'}>
       <div className="nav-inner">
-        <a href="#about" className="nav-logo">
-          <span className="nav-logo-mark" aria-hidden="true">
-            <StickerIcon name="sparkle" />
-          </span>
-          {profile.logo}
-        </a>
+        <div className="nav-left">
+          {/* The theme switch takes the logo-mark spot, right before the name */}
+          <ThemeToggle />
+          <a href="#about" className="nav-logo">
+            {profile.logo}
+          </a>
+        </div>
 
         <div className={menuOpen ? 'nav-right is-open' : 'nav-right'}>
           <button
@@ -81,7 +81,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          <ThemeToggle />
         </div>
       </div>
     </header>
