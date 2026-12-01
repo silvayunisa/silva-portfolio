@@ -56,9 +56,11 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   pelan, wiggle saat hover, berputar saat diklik.
 - **Ukuran** — setiap section minimal setinggi satu layar di bawah navbar
   (`--nav-h`), jadi About tampil utuh tanpa terpotong di desktop.
-- **About** — satu kotak biru lembut berisi teks (nama, bio, tombol, ikon
-  sosial) di kiri dan foto di kanan, tanpa kotak lain di dalamnya. Foto (`public/silva-profile.webp`,
-  cutout berlatar transparan) bulat di atas siluet blob berlapis; klik foto =
+- **About** — satu kotak biru lembut berisi teks (nama, bio, tombol View My
+  Work, lalu ikon email/LinkedIn/GitHub di bawahnya) di kiri dan foto di
+  kanan, tanpa kotak lain di dalamnya. Foto (`public/silva-profile.webp`,
+  cutout berlatar transparan, rasio 4:5) berbentuk kotak bersudut lembut di
+  atas dua kartu bay/biru yang bertumpuk; klik foto =
   flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
   project `layout: 'full'` memenuhi satu baris.

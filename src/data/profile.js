@@ -27,10 +27,9 @@ export const profile = {
     'Data analytics, UI/UX design, and web development',
   ],
 
-  // The two buttons under the bio in About
+  // The button(s) under the bio in About
   actions: [
     { label: 'View My Work', href: '#projects', variant: 'primary' },
-    { label: 'Contact Me', href: '#contact', variant: 'outline' },
   ],
 
   // Contact + social links.
