@@ -1,10 +1,9 @@
 /* =========================================================
    HERO / ABOUT
    Fills exactly one screen under the navbar, so the visitor sees the
-   whole About section at once. Left: one soft Something Blue panel
-   (name, bio, buttons, socials — no inner boxes). Right: the round photo
-   on the page background, no tile around it. Per-size rules live in
-   responsive.css.
+   whole About section at once. Text (name, bio, buttons, socials) and the
+   round photo share ONE soft Something Blue box, with no inner boxes.
+   Per-size rules live in responsive.css.
 ========================================================= */
 .about--landing {
   min-height: calc(100svh - var(--nav-h));
@@ -24,7 +23,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
-  padding: 0 0.25rem clamp(0.6rem, 1.6vh, 1rem);
+  padding: 0 0.25rem clamp(1.1rem, 2.6vh, 1.6rem);
   font-size: 0.72rem;
   font-weight: 650;
   letter-spacing: 0.1em;
@@ -46,8 +45,18 @@
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   grid-template-areas: "panel photo";
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  gap: clamp(1rem, 2.5vw, 2rem);
   align-items: stretch;
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--hero-panel-bg);
+  border: 1.5px solid var(--hero-panel-edge);
+  border-radius: var(--radius-lg);
+  animation: tile-in 0.9s var(--ease-out) both;
+}
+
+html.is-intro .about-grid {
+  animation-play-state: paused;
 }
 
 .hero-panel { grid-area: panel; }
@@ -81,17 +90,12 @@ html.is-intro .hero-notes {
   animation-play-state: paused;
 }
 
-/* ---- The blue panel ---- */
+/* ---- Text column (inside the blue box) ---- */
 .hero-panel {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: clamp(1.1rem, 2.6vh, 1.75rem);
-  padding: clamp(1.75rem, 4vw, 3.25rem);
-  background: var(--hero-panel-bg);
-  border: 1.5px solid var(--hero-panel-edge);
-  border-radius: var(--radius-lg);
 }
 
 /* ---- Name ----
@@ -155,10 +159,12 @@ html.is-intro .hero-notes {
   35%      { top: -0.18em; }
 }
 
+/* pinned on the top edge of the blue box, poking out like a sticker */
 .hero-sticker--name {
   position: absolute;
-  top: clamp(1rem, 2vw, 1.5rem);
-  right: clamp(1rem, 2vw, 1.5rem);
+  z-index: 2;
+  top: -16px;
+  left: clamp(1.5rem, 3vw, 2.5rem);
   --size: 44px;
   --rot: 8deg;
 }
@@ -244,7 +250,7 @@ html.is-intro .hero-notes {
 .hero-photo {
   display: grid;
   place-items: center;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .about-photo-wrap {

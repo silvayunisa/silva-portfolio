@@ -30,7 +30,7 @@
   justify-content: space-between;
   gap: var(--space-sm);
   position: relative;
-  padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.45rem;
   background: var(--surface-raised);
   border: var(--border) solid var(--line);
   border-radius: 999px;
@@ -44,7 +44,7 @@
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .nav-logo {
@@ -56,30 +56,6 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--heading);
-}
-
-.nav-logo-mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: var(--border) solid var(--brown);
-  border-radius: 9px;
-  background: var(--bay);
-  color: var(--brown);
-  transform: rotate(-8deg);
-  transition: transform 0.5s var(--ease-spring), background-color var(--transition);
-}
-
-.nav-logo-mark svg {
-  width: 60%;
-  height: 60%;
-  fill: currentColor;
-}
-
-.nav-logo:hover .nav-logo-mark {
-  transform: rotate(172deg) scale(1.08);
-  background: var(--blue);
 }
 
 .nav-right {

@@ -62,9 +62,10 @@ export default function About() {
         </div>
 
         <div className="about-grid">
-          <div className="hero-panel hero-tile" style={{ '--d': '0s' }}>
-            <Sticker icon="sparkle" tone="bay" className="hero-sticker hero-sticker--name" />
+          {/* Pinned on the top edge of the blue box */}
+          <Sticker icon="sparkle" tone="bay" className="hero-sticker hero-sticker--name" />
 
+          <div className="hero-panel hero-tile" style={{ '--d': '0s' }}>
             {/* Letters are split only for the hover effect; the heading keeps
                 one plain label for screen readers. */}
             <h1 className="hero-name" aria-label={profile.name} ref={nameRef} onPointerDown={startWave}>

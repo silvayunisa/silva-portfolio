@@ -7,9 +7,11 @@
   :root {
     --fs-hero: clamp(2.5rem, 4.3vw, 3.9rem);
   }
+  .about-grid {
+    padding: 1.75rem 2.25rem;
+  }
   .hero-panel {
     gap: 0.9rem;
-    padding: 1.75rem 2.25rem;
   }
   .about-bio p {
     font-size: 0.98rem;
@@ -95,19 +97,20 @@
     text-align: left;
   }
 
-  .hero-panel {
-    padding: 2rem 1.25rem 1.5rem;
+  .about-grid {
+    padding: 1.5rem 1.25rem 1.75rem;
     border-radius: var(--radius-md);
   }
 
   .hero-sticker--name {
     --size: 38px;
     top: -14px;
-    right: 14px;
+    left: auto;
+    right: 16px;
   }
 
   .hero-photo {
-    padding: 2.25rem 1rem 1.75rem;
+    padding: 1.75rem 0.5rem 0.5rem;
   }
 
   .about-photo-wrap {

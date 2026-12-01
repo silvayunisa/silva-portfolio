@@ -25,7 +25,7 @@ Butuh Node.js 20.19+ atau 22.12+. Kalau `npm install` menampilkan saran
 index.html               cangkang halaman + script mode gelap (harus tetap di sini)
 public/                  file yang ditayangkan apa adanya (foto, gambar, PDF, favicon)
 src/data/                SEMUA isi konten: profil, project, skills, menu
-src/components/layout/   Navbar (tombol tema di samping logo), ThemeToggle, SkipLink, Intro (layar pembuka)
+src/components/layout/   Navbar (tombol tema menggantikan ikon bintang di depan logo), ThemeToggle, SkipLink, Intro (layar pembuka)
 src/components/sections/ About, Projects, Skills, Contact
 src/components/projects/ ProjectCard (satu baris project), ProjectModal (popup View Details)
 src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CursorFollower,
@@ -56,8 +56,8 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   pelan, wiggle saat hover, berputar saat diklik.
 - **Ukuran** — setiap section minimal setinggi satu layar di bawah navbar
   (`--nav-h`), jadi About tampil utuh tanpa terpotong di desktop.
-- **About** — panel biru lembut di kiri (nama, bio, tombol, ikon sosial,
-  tanpa kotak di dalamnya); foto di kanan langsung di atas latar, tanpa tile. Foto (`public/silva-profile.webp`,
+- **About** — satu kotak biru lembut berisi teks (nama, bio, tombol, ikon
+  sosial) di kiri dan foto di kanan, tanpa kotak lain di dalamnya. Foto (`public/silva-profile.webp`,
   cutout berlatar transparan) bulat di atas siluet blob berlapis; klik foto =
   flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
