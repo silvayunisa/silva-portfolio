@@ -1,37 +1,42 @@
 import { useRef } from 'react';
 import Reveal from '../ui/Reveal.jsx';
-import { useCursorFollow } from '../../hooks/useCursorFollow.js';
+import Sticker from '../ui/Sticker.jsx';
 
-// One project row. Everything shown comes from the project object in
-// src/data/projects.js — nothing is written here.
+// One project tile in the bento grid. Everything shown comes from the
+// project object in src/data/projects.js — nothing is written here.
 //
-// - Clicking anywhere on the row (except on one of its real links) opens
-//   the details popup via `onOpen`.
-// - `index` staggers the slide-in so rows cascade one after another.
-export default function ProjectCard({ project, index, onOpen }) {
-  const { category, name, description, meta, metaBold, image, tags, highlights, links } = project;
+// - Tiles alternate Something Blue / The Bay; a project with
+//   layout: 'full' spans the whole row (text left, screenshot right).
+// - Clicking anywhere on the tile (except on one of its real links or a
+//   sticker) opens the details popup via `onOpen`.
+// - `index` staggers the slide-in so tiles cascade one after another.
 
-  const hintRef = useRef(null);
-  const { cardProps, hintProps } = useCursorFollow(hintRef);
+const STICKERS = ['butterfly', 'sparkle', 'heart', 'bolt', 'burst', 'star'];
+
+export default function ProjectCard({ project, index, onOpen }) {
+  const { category, name, description, meta, metaBold, image, tags, highlights, links, layout } = project;
+  const buttonRef = useRef(null);
+  const tone = index % 2 === 0 ? 'blue' : 'bay';
 
   const handleClick = (e) => {
     // The project's own links navigate normally instead of opening the popup.
     if (e.target.closest('a')) return;
-
-    // Where focus returns to on close: the button if that was clicked,
-    // otherwise the row's own button (an <article> can't take focus).
-    const trigger = e.target.closest('.project-view-details') || hintRef.current;
-    onOpen(project, trigger);
+    // Focus goes back to the tile's own button when the popup closes.
+    onOpen(project, buttonRef.current);
   };
 
+  const classes = ['project-card', 'tile', `tile--${tone}`, layout === 'full' && 'project-card--full']
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <Reveal
-      as="article"
-      className="project-card"
-      delay={index * 0.08}
-      onClick={handleClick}
-      {...cardProps}
-    >
+    <Reveal as="article" className={classes} delay={index * 0.08} onClick={handleClick}>
+      <Sticker
+        icon={STICKERS[index % STICKERS.length]}
+        tone={tone === 'blue' ? 'bay' : 'blue'}
+        className="project-sticker"
+      />
+
       <div className="project-head">
         <p className="project-category">{category}</p>
         <h3 className="project-name">{name}</h3>
@@ -67,9 +72,13 @@ export default function ProjectCard({ project, index, onOpen }) {
         </div>
       </div>
 
-      {image && <img src={image.src} alt={image.alt} className="project-image" />}
+      {image && (
+        <div className="project-image-wrap">
+          <img src={image.src} alt={image.alt} className="project-image" />
+        </div>
+      )}
 
-      <button ref={hintRef} type="button" className="project-view-details" {...hintProps}>
+      <button ref={buttonRef} type="button" className="project-view-details">
         View Details
       </button>
     </Reveal>

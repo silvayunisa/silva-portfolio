@@ -1,0 +1,101 @@
+/* =========================================================
+   STICKERS (Sticker component)
+   A small framed square with a minimal icon — Blue or Bay with a
+   Mother Earth frame and icon, in both light and dark mode.
+   Outer .sticker: position (set by whoever places it) + idle bob.
+   Inner .sticker-inner: hover wiggle and the click "pop", kept on a
+   separate element so the two animations never fight.
+========================================================= */
+.sticker {
+  --size: 44px;
+  --rot: 0deg;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brown);
+  cursor: pointer;
+  user-select: none;
+  animation: sticker-bob 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.sticker-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: var(--border) solid var(--brown);
+  border-radius: 12px;
+  background: var(--sticker-bg, var(--blue));
+  box-shadow: 3px 3px 0 var(--pop-shadow);
+  transform: rotate(var(--rot));
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+.sticker--blue { --sticker-bg: var(--blue); }
+.sticker--bay  { --sticker-bg: var(--bay); }
+
+.sticker-icon {
+  width: 56%;
+  height: 56%;
+  fill: currentColor;
+}
+
+.sticker-icon .sticker-hole {
+  fill: var(--sticker-bg, var(--blue));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sticker:hover .sticker-inner {
+    animation: sticker-wiggle 0.6s ease-in-out;
+    box-shadow: 5px 5px 0 var(--pop-shadow);
+  }
+}
+
+.sticker:active .sticker-inner {
+  box-shadow: 1px 1px 0 var(--pop-shadow);
+}
+
+/* Click / tap: spin + pop (restarted from Sticker.jsx) */
+.sticker-inner.is-pop {
+  animation: sticker-pop 0.7s var(--ease-out);
+}
+
+@keyframes sticker-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-5px) rotate(3deg); }
+}
+
+@keyframes sticker-wiggle {
+  0%, 100% { transform: rotate(var(--rot)); }
+  25%      { transform: rotate(calc(var(--rot) - 12deg)) scale(1.06); }
+  60%      { transform: rotate(calc(var(--rot) + 9deg)) scale(1.06); }
+}
+
+@keyframes sticker-pop {
+  0%   { transform: rotate(var(--rot)) scale(1); }
+  35%  { transform: rotate(calc(var(--rot) + 200deg)) scale(1.35); }
+  70%  { transform: rotate(calc(var(--rot) + 350deg)) scale(0.92); }
+  100% { transform: rotate(calc(var(--rot) + 360deg)) scale(1); }
+}
+
+/* Sticker next to a section title */
+.section-sticker {
+  --size: clamp(40px, 4.6vw, 56px);
+  --rot: -6deg;
+}
+
+/* Keyboard focus (intro stickers): ring follows the tilted square */
+.sticker:focus-visible {
+  outline: none;
+}
+
+.sticker:focus-visible .sticker-inner {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}

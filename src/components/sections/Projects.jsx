@@ -3,6 +3,7 @@ import { projects } from '../../data/projects.js';
 import ProjectCard from '../projects/ProjectCard.jsx';
 import ProjectModal from '../projects/ProjectModal.jsx';
 import SplitTitle from '../ui/SplitTitle.jsx';
+import Sticker from '../ui/Sticker.jsx';
 
 // To add a project, add an entry in src/data/projects.js — no change needed here.
 export default function Projects() {
@@ -48,7 +49,10 @@ export default function Projects() {
   return (
     <section id="projects" className="projects">
       <div className="section-inner">
-        <SplitTitle>Projects</SplitTitle>
+        <div className="section-head">
+          <Sticker icon="butterfly" tone="bay" className="section-sticker" />
+          <SplitTitle>Projects</SplitTitle>
+        </div>
 
         <div className="projects-grid">
           {projects.map((project, index) => (

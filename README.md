@@ -25,12 +25,12 @@ Butuh Node.js 20.19+ atau 22.12+. Kalau `npm install` menampilkan saran
 index.html               cangkang halaman + script mode gelap (harus tetap di sini)
 public/                  file yang ditayangkan apa adanya (foto, gambar, PDF, favicon)
 src/data/                SEMUA isi konten: profil, project, skills, menu
-src/components/layout/   Navbar, ThemeToggle, SkipLink
+src/components/layout/   Navbar, ThemeToggle, SkipLink, Intro (layar pembuka)
 src/components/sections/ About, Projects, Skills, Contact
 src/components/projects/ ProjectCard (satu baris project), ProjectModal (popup View Details)
-src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CursorFollower
-                         (pixel cursor), ScrollProgress, BackToTop, ikon
-src/hooks/               useTheme, useScroll, useActiveSection, useCursorFollow,
+src/components/ui/       Reveal, SplitTitle (judul muncul huruf per huruf), CustomCursor,
+                         Sticker, ScrollProgress, BackToTop, ikon
+src/hooks/               useTheme, useScroll, useActiveSection,
                          useTilt (foto miring), useMagnetic (tombol "tertarik" kursor)
 src/styles/              CSS per bagian; urutan impornya diatur di index.css
 extras/                  TIDAK ikut tayang: CV, preview_center.jpg, foto lama
@@ -39,47 +39,25 @@ extras/                  TIDAK ikut tayang: CV, preview_center.jpg, foto lama
 Mengubah teks/link? Edit file di `src/data/` saja. Popup "View Details" ikut
 berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
 
-## Tampilan (fase 4)
+## Tampilan (fase 5 — editorial bento / scrapbook)
 
-- **Warna** — dua tema yang sama-sama biru. Day: latar `#AEE1F5`, kursor
-  `#1F6FA8`. Night: latar `#1F6FA8`, kursor `#AEE1F5`. Semua warna ada di
-  `src/styles/tokens.css` (nama berdasarkan fungsi: `--surface` = latar,
-  `--ink` = teks, `--accent`, `--cursor`, dst.); mode gelap hanya mengganti
-  nilainya. Pindah tema berlangsung halus (warna bergeser, tidak loncat).
-- **Font** — Anton untuk nama dan semua judul, Inter untuk teks. Keduanya
-  ikut dalam project (paket `@fontsource`), tidak minta ke Google Fonts.
-- **About** — foto di kanan, nama di kiri (di mobile: foto, nama, bio rata
-  kiri, tombol, ikon sosial). Foto miring mengikuti mouse; klik/tap nama
-  membuat hurufnya melompat bergelombang; tap foto membuatnya bergoyang.
-- **Projects** — daftar baris. Di desktop, label "View Details" mengikuti
-  kursor di dalam baris. Di layar sentuh, baris yang ada di tengah layar
-  menyala saat di-scroll.
-- **Pixel cursor** — kursor panah pixel, berubah jadi tangan pixel di atas
-  link/tombol, mengecil saat ditekan. Di layar sentuh muncul di bawah jari
-  sebentar. Kursor asli sistem baru disembunyikan setelah kursor pixel benar-
-  benar muncul (setelah mouse pertama kali digerakkan).
-- **Skills** — termasuk "QA Testing (Basics)" (versi dasar saja).
-
-## Perilaku
-
-- **Animasi muncul** — bungkus elemen dengan `<Reveal>`; judul section pakai
-  `<SplitTitle>`. Semua animasi mati kalau pengunjung memilih "reduce motion"
-  di sistemnya.
-- **Popup detail** — klik di mana saja pada baris project (kecuali link
-  aslinya). Esc / klik latar / tombol × menutup; Tab tidak keluar dari popup;
-  fokus kembali ke tombol yang membukanya.
-- **Menu aktif** — link navbar untuk bagian yang sedang di tengah layar
-  diberi penanda.
-
-## Deploy ke Vercel
-
-Vercel mendeteksi Vite otomatis: Framework Preset **Vite**, Build Command
-`npm run build`, Output Directory `dist`. Tidak perlu pengaturan lain.
-
-## Catatan
-
-- `public/Data_Analytics_Project.pdf` berukuran sekitar 25 MB.
-- CV tidak ditaut di mana pun dan tidak ada di `public/`, jadi tidak bisa
-  diakses lewat URL setelah deploy.
-- Field `layout: 'full'` di `src/data/projects.js` tidak dipakai lagi oleh
-  desain baru (semua project satu baris); dibiarkan supaya data tetap utuh.
+- **Warna** — palet Mother Earth `#513229`, Something Blue `#D8EBF9`,
+  The Bay `#FCE6B7`, Warm Cream `#F4F1E2` (tanpa putih/hitam murni). Light:
+  latar cream, teks & bingkai cokelat, tile bergantian biru/bay. Dark: latar
+  `#2D1B16`, tile `#3E261F` berbingkai biru/bay, teks cream, judul bay;
+  stiker, badge, dan tombol tetap biru/bay dengan teks cokelat. Semua token
+  ada di `src/styles/tokens.css`.
+- **Font** — Inter saja (judul besar, kapital, rapat).
+- **Layar pembuka** (`Intro.jsx`) — ketuk 3 stiker (1-2-3) untuk membuka
+  tirai, atau tombol Skip / Esc. Muncul sekali per tab (sessionStorage);
+  hapus `intro-seen` di sessionStorage untuk melihatnya lagi.
+- **Stiker** (`Sticker.jsx`) — kotak kecil berbingkai dengan ikon; bergoyang
+  pelan, wiggle saat hover, berputar saat diklik.
+- **About** — bento: strip caption, tile nama, foto bulat (desktop & mobile)
+  dengan siluet blob berlapis; klik foto = flip 3D yang menampilkan catatan
+  singkat di baliknya.
+- **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
+  project `layout: 'full'` memenuhi satu baris.
+- **Kursor kustom** (`CustomCursor.jsx`) — hanya desktop; titik + cincin,
+  membesar di elemen yang bisa diklik dan jadi badge "View" di kartu project.
+  Tidak dirender sama sekali di layar sentuh / pointer kasar / layar < 900px.

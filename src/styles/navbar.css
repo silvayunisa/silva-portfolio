@@ -1,99 +1,130 @@
 /* =========================================================
-   NAVIGATION
+   NAVIGATION — a framed pill bar that floats at the top
 ========================================================= */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  padding: 12px var(--section-padding-x) 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* a soft fade of the page colour behind the bar so content scrolls away under it */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -14px;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  z-index: -1;
+  background: linear-gradient(var(--surface) 55%, transparent);
+  pointer-events: none;
 }
 
 .nav-inner {
-  max-width: var(--max-width); /* same width as the page content, so the logo lines up with it */
-  margin: 0 auto;
-  padding: 1.1rem var(--section-padding-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-sm);
   position: relative;
+  padding: 0.55rem 0.6rem 0.55rem 1.1rem;
+  background: var(--surface-raised);
+  border: var(--border) solid var(--line);
+  border-radius: 999px;
+  transition: box-shadow 0.3s var(--ease-out), background-color 0.3s ease;
+}
+
+.navbar.is-scrolled .nav-inner {
+  box-shadow: 4px 4px 0 var(--shadow-hard);
 }
 
 .nav-logo {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--heading);
 }
 
-.nav-menu {
-  display: flex;
-  gap: var(--space-md);
+.nav-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--border) solid var(--brown);
+  border-radius: 9px;
+  background: var(--bay);
+  color: var(--brown);
+  transform: rotate(-8deg);
+  transition: transform 0.5s var(--ease-spring), background-color var(--transition);
+}
+
+.nav-logo-mark svg {
+  width: 60%;
+  height: 60%;
+  fill: currentColor;
+}
+
+.nav-logo:hover .nav-logo-mark {
+  transform: rotate(172deg) scale(1.08);
+  background: var(--blue);
 }
 
 .nav-right {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.6rem;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 0.25rem;
 }
 
 .nav-link {
   position: relative;
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--fs-small);
-  color: var(--ink-soft);
-  padding: 0.25rem 0;
-  transition: color var(--transition);
-}
-
-/* Thin underline that sweeps in from the left on hover/focus, instead of
-   the border just snapping to color — a small, cheap micro-interaction. */
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
+  color: var(--ink);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition),
+    transform 0.25s var(--ease-spring);
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
-  color: var(--ink);
+  background: var(--blue);
+  color: var(--brown);
+  border-color: var(--brown);
+  transform: translateY(-1px) rotate(-1.5deg);
 }
 
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  transform: scaleX(1);
+.nav-link.active {
+  background: var(--bay);
+  color: var(--brown);
+  border-color: var(--brown);
 }
 
-.nav-link:active {
-  color: var(--ink);
-}
-
-.nav-link.active::after {
-  transform: scaleX(1);
-}
-
-/* Hamburger button — mobile only (the 768px rule in responsive.css shows
-   it). It's a real <button>, so it can be reached with Tab and opened with
-   Enter/Space; the resets below make it look like the plain three-line icon. */
+/* Hamburger — mobile only (responsive.css shows it) */
 .nav-burger {
   display: none;
   flex-direction: column;
-  justify-content: space-between;
-  width: 26px;
-  height: 18px;
-  padding: 0;
-  border: none;
-  background: none;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: var(--border) solid var(--brown);
+  border-radius: 12px;
+  background: var(--blue);
   cursor: pointer;
 }
 
@@ -101,17 +132,63 @@
   display: block;
   height: 2px;
   width: 100%;
-  background: var(--ink);
+  border-radius: 1px;
+  background: var(--brown);
+  transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
 }
 
-/* Dims the page behind the open mobile menu (see .nav-menu below) so
-   the dropdown reads as its own focused layer instead of sitting
-   flush against whatever hero/body text happens to be underneath it.
-   Hidden outside the mobile nav breakpoint. */
+.nav-right.is-open .nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-right.is-open .nav-burger span:nth-child(2) { opacity: 0; }
+.nav-right.is-open .nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
 .nav-backdrop {
   display: none;
 }
 
-:root[data-theme="dark"] .nav-backdrop {
-  background: rgba(0, 0, 0, 0.65);
+/* ---- Theme toggle: a Bay sticker-button (Blue at night) ---- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: var(--border) solid var(--brown);
+  border-radius: 12px;
+  background: var(--bay);
+  color: var(--brown);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--pop-shadow);
+  transition: background-color var(--transition), transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out), translate 0.3s var(--ease-out);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  background: var(--blue);
+}
+
+.theme-toggle svg {
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.theme-toggle:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--pop-shadow);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-25deg) scale(1.1);
+}
+
+.theme-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--brown);
+}
+
+.theme-toggle[aria-pressed="true"] svg {
+  animation: toggle-spin 0.6s var(--ease-spring);
+}
+
+@keyframes toggle-spin {
+  from { transform: rotate(-180deg) scale(0.4); }
+  to   { transform: rotate(0) scale(1); }
 }

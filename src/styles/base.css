@@ -9,7 +9,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px; /* matches the navbar's real height so scrolling to a section lands flush against it, with no gap showing the previous section's background */
+  scroll-padding-top: var(--nav-h);
+  background: var(--surface);
+  overflow-x: clip; /* full-bleed decorations never cause sideways scroll */
 }
 
 body {
@@ -19,22 +21,20 @@ body {
   background: var(--surface);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  /* The About photo's floating badges intentionally poke slightly past
-     their own box — this is a safety net so they can never cause a
-     horizontal scrollbar on narrow screens. */
-  overflow-x: hidden;
+  overflow-x: hidden; /* stickers poke slightly past their tiles on purpose */
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  line-height: 1.02;
-  font-weight: 400; /* Anton has a single weight; anything bolder would be faked */
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
+  color: var(--heading);
 }
 
 p {
-  max-width: 62ch; /* keeps body text readable */
+  max-width: 62ch;
   text-wrap: pretty;
 }
 
@@ -45,10 +45,15 @@ a {
 
 a,
 button {
-  -webkit-tap-highlight-color: transparent; /* we provide our own :active feedback instead */
+  -webkit-tap-highlight-color: transparent;
 }
 
-ul {
+button {
+  font-family: inherit;
+}
+
+ul,
+ol {
   list-style: none;
 }
 
@@ -57,50 +62,133 @@ img {
   display: block;
 }
 
+::selection {
+  background: var(--bay);
+  color: var(--brown);
+}
+
 .section-inner {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: var(--section-padding-y) var(--section-padding-x);
 }
 
-.section-title {
-  /* font, capitals and letter-spacing come from the h1-h3 rule above (Anton) */
-  font-size: var(--fs-h2);
-  color: var(--ink);
+/* ---- Bento tiles ----
+   Every card / panel is a tile: bold frame, rounded corners, and a
+   background from the Blue / Bay / plain family. The frame colour is also
+   the colour of its flat offset shadow when lifted. */
+.tile {
+  --tile-bg: var(--tile-plain-bg);
+  --tile-edge: var(--tile-plain-edge);
+  position: relative;
+  background: var(--tile-bg);
+  border: var(--border) solid var(--tile-edge);
+  border-radius: var(--radius-md);
+}
+
+.tile--blue {
+  --tile-bg: var(--tile-blue-bg);
+  --tile-edge: var(--tile-blue-edge);
+  --chip-bg: var(--bay);
+}
+
+.tile--bay {
+  --tile-bg: var(--tile-bay-bg);
+  --tile-edge: var(--tile-bay-edge);
+  --chip-bg: var(--blue);
+}
+
+.tile--plain {
+  --chip-bg: var(--bay);
+}
+
+/* ---- Section heading: sticker + big editorial title ---- */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   margin-bottom: var(--space-md);
 }
 
-.btn {
-  display: inline-block;
-  background: var(--ink);
-  color: var(--surface);
-  font-weight: 600;
-  font-size: var(--fs-small);
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--ink);
-  transition: background var(--transition), color var(--transition),
-    border-color var(--transition), transform 0.12s ease,
-    translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); /* translate = the magnetic pull (useMagnetic) */
+.section-title {
+  font-size: var(--fs-h2);
+  color: var(--heading);
 }
 
-.btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--surface);
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-weight: 650;
+  font-size: var(--fs-small);
+  letter-spacing: 0.01em;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: var(--border) solid var(--btn-edge);
+  box-shadow: 0 0 0 var(--shadow-hard);
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out),
+    translate 0.3s var(--ease-out); /* translate = the magnetic pull (useMagnetic) */
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--blue);
+  color: var(--brown);
+  border-color: var(--brown);
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: translate(0, 0) scale(0.97);
+  box-shadow: 0 0 0 var(--shadow-hard);
 }
 
+.btn-outline {
+  background: var(--btn-alt-bg);
+  color: var(--btn-alt-ink);
+  border-color: var(--btn-alt-edge);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--bay);
+  color: var(--brown);
+}
+
+:root[data-theme="dark"] .btn:hover,
+:root[data-theme="dark"] .btn:focus-visible {
+  box-shadow: 4px 4px 0 var(--cream);
+}
+
+/* ---- Badges / chips (project tags, modal tags) ---- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--brown);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  color: var(--brown);
+  background: var(--chip-bg, var(--bay));
+  transition: transform 0.25s var(--ease-spring), background-color var(--transition);
+}
+
+.tag:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+/* ---- Focus ---- */
 a:focus-visible,
-.btn:focus-visible,
-.nav-burger:focus-visible,
-.project-view-details:focus-visible,
-.project-modal-close:focus-visible,
-.project-modal-panel:focus-visible {
-  outline: 3px solid var(--accent);
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -108,9 +196,10 @@ a:focus-visible,
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--brown);
+  color: var(--cream);
   padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
   z-index: 999;
 }
 

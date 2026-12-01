@@ -3,11 +3,14 @@
    after the section files), so keep this order. */
 @import './tokens.css';
 @import './base.css';
+@import './stickers.css';
 @import './navbar.css';
 @import './about.css';
 @import './projects.css';
 @import './skills.css';
 @import './contact.css';
-@import './responsive.css';
-@import './effects.css';
 @import './modal.css';
+@import './intro.css';
+@import './cursor.css';
+@import './effects.css';
+@import './responsive.css';
