@@ -16,6 +16,45 @@
   transform: none;
 }
 
+/* ---- Words and items arriving one after another ----
+   Inside a <Reveal>, paragraphs wrapped in <RevealText> float in word by
+   word, and .stagger-item children (tags, chips, highlights, contact rows)
+   pop in one after another. Animations with "backwards" fill only, so once
+   they finish the normal hover transforms take over again. */
+.rt-word {
+  display: inline-block;
+}
+
+.reveal:not(.is-visible) .rt-word,
+.reveal:not(.is-visible) .stagger-item {
+  opacity: 0;
+}
+
+.reveal.is-visible .rt-word {
+  animation: word-in 0.55s var(--ease-out) backwards;
+  animation-delay: calc(0.15s + var(--w, 0s));
+}
+
+.reveal.is-visible .stagger-item {
+  animation: item-in 0.6s var(--ease-spring) backwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 60ms);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(4px);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+
 /* ---- Section titles: letters rise in one after another ---- */
 .split-title.reveal {
   opacity: 1;

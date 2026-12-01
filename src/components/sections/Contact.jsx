@@ -15,11 +15,12 @@ export default function Contact() {
           </div>
 
           <Reveal className="contact-list">
-            {profile.links.map((link) => (
+            {profile.links.map((link, i) => (
               <a
                 key={link.id}
                 href={link.href}
-                className="contact-row"
+                className="contact-row stagger-item"
+                style={{ '--i': i + 1 }}
                 {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
               >
                 <span className="contact-label">{link.label}</span>
