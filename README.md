@@ -64,8 +64,10 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
   flip 3D yang menampilkan catatan singkat di baliknya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
   project `layout: 'full'` memenuhi satu baris.
-- **Interaksi per section** — kartu project/skills/contact miring 3D dengan
-  sorotan cahaya mengikuti mouse (`useCardTilt`); pita berjalan di antara
+- **Interaksi per section** — kartu project: sudut kertas terlipat (page
+  curl) dan coretan tangan di bawah judul saat hover; kotak Skills dan
+  Contact: selotip washi muncul di pojok saat hover (di HP saat masuk layar);
+  pita berjalan di antara
   section yang ikut cepat saat di-scroll (`Ribbon.jsx`); navigator slide
   "02 / 04" dengan tombol ↑/↓ di kiri bawah (`SlideNav.jsx`, desktop lebar);
   konfeti mini saat stiker diklik; huruf judul section melompat saat di-hover;

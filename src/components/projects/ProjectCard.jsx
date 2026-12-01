@@ -40,7 +40,14 @@ export default function ProjectCard({ project, index, onOpen }) {
 
       <div className="project-head">
         <p className="project-category">{category}</p>
-        <h3 className="project-name">{name}</h3>
+        <h3 className="project-name">
+          {name}
+          {/* Hand-drawn double scribble that draws itself under the title on hover */}
+          <svg className="project-scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 11 C 48 5, 92 15, 140 9 S 236 5, 297 10" pathLength="1" />
+            <path d="M14 19 C 70 13, 130 22, 186 16 S 262 14, 290 17" pathLength="1" />
+          </svg>
+        </h3>
       </div>
 
       <div className="project-body">

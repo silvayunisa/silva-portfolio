@@ -12,7 +12,6 @@ import CursorFollower from './components/ui/CursorFollower.jsx';
 import Ribbon from './components/ui/Ribbon.jsx';
 import SlideNav from './components/ui/SlideNav.jsx';
 import { useMagnetic } from './hooks/useMagnetic.js';
-import { useCardTilt } from './hooks/useCardTilt.js';
 import { skillGroups } from './data/skills.js';
 import { profile } from './data/profile.js';
 
@@ -23,8 +22,6 @@ const noteWords = profile.heroNotes;
 export default function App() {
   // Buttons, social icons and skill chips lean toward the mouse when it gets close.
   useMagnetic('.btn, .social-icon, .skill-tag, .theme-toggle');
-  // Cards lean toward the mouse with a soft light following it.
-  useCardTilt('.project-card, .skills-group, .contact-frame');
 
   // index.html adds "is-intro" to <html> before the first paint when the
   // opening screen has not been played in this tab yet.

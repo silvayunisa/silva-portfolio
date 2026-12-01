@@ -55,49 +55,177 @@
   }
 }
 
-/* ---- 3D tilt + following light (useCardTilt) ---- */
-.projects-grid,
-.skills-groups,
-.contact .section-inner {
-  perspective: 1400px;
+/* ---- Project cards: page curl + hand-drawn title scribble ----
+   Hover (or, on touch screens, the card in the middle of the screen):
+   - the bottom-right corner folds up like paper. The ::after square is cut
+     along its diagonal: the outer half shows the page behind (the corner is
+     "gone"), the inner half is the back of the paper, folded over;
+   - a pencil scribble draws itself under the project title. */
+.project-card {
+  --curl: 0px;
+  --curl-back: color-mix(in srgb, var(--tile-bg) 55%, var(--cream));
 }
 
-.project-card,
-.skills-group,
-.contact-frame {
-  isolation: isolate; /* keeps the light below the card's content */
+:root[data-theme="dark"] .project-card {
+  --curl-back: color-mix(in srgb, var(--tile-bg) 78%, var(--cream));
 }
 
-.project-card::after,
-.skills-group::after,
-.contact-frame::after {
+.project-card::after {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle 240px at var(--px, 50%) var(--py, 50%),
-    rgba(244, 241, 226, 0.75),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  right: calc(var(--border) * -1);
+  bottom: calc(var(--border) * -1);
+  z-index: 3;
+  width: var(--curl);
+  height: var(--curl);
+  background:
+    linear-gradient(
+      to top left,
+      var(--surface) 0 calc(50% - 1px),
+      var(--tile-edge) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(to bottom right, var(--curl-back) 35%, color-mix(in srgb, var(--curl-back) 82%, var(--brown)));
+  border-top: var(--border) solid var(--tile-edge);
+  border-left: var(--border) solid var(--tile-edge);
+  border-top-left-radius: 12px;
+  box-shadow: -3px -3px 8px -2px rgba(81, 50, 41, 0.28);
+  pointer-events: none;
+  transition: width 0.4s var(--ease-spring), height 0.4s var(--ease-spring);
+}
+
+/* no border/shadow while folded flat */
+.project-card:not(:hover):not([data-centered])::after {
+  border-width: 0;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    --curl: 58px;
+  }
+}
+
+.project-card[data-centered] {
+  --curl: 46px;
+}
+
+.project-name {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.project-scribble {
+  position: absolute;
+  left: -2%;
+  bottom: -0.55em;
+  width: 104%;
+  height: 0.55em;
+  overflow: visible;
   pointer-events: none;
 }
 
-:root[data-theme="dark"] .project-card::after,
-:root[data-theme="dark"] .skills-group::after,
-:root[data-theme="dark"] .contact-frame::after {
-  background: radial-gradient(
-    circle 240px at var(--px, 50%) var(--py, 50%),
-    rgba(252, 230, 183, 0.12),
-    transparent 70%
-  );
+.project-scribble path {
+  fill: none;
+  stroke: var(--heading);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s var(--ease-out);
 }
 
-.is-tilting::after {
-  opacity: 1;
+.project-scribble path + path {
+  stroke-width: 1.8;
+  transition-delay: 0s;
+}
+
+.project-card:hover .project-scribble path,
+.project-card[data-centered] .project-scribble path {
+  stroke-dashoffset: 0;
+}
+
+.project-card:hover .project-scribble path + path,
+.project-card[data-centered] .project-scribble path + path {
+  transition-delay: 0.3s;
+}
+
+/* ---- Skills & Contact: washi tape on the corners ----
+   Two strips of striped, semi-transparent tape stick onto the top corners
+   on hover (on touch screens, once the box has scrolled into view). */
+.skills-group::before,
+.skills-group::after,
+.contact-frame::before,
+.contact-frame::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  z-index: 3;
+  width: 88px;
+  height: 24px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(81, 50, 41, 0.13) 0 5px,
+      transparent 5px 11px
+    ),
+    var(--tape, var(--chip-bg));
+  opacity: 0.95;
+  /* torn, zig-zag ends */
+  clip-path: polygon(
+    0 0, 100% 0, 96% 20%, 100% 40%, 96% 60%, 100% 80%, 96% 100%,
+    0 100%, 4% 80%, 0 60%, 4% 40%, 0 20%
+  );
+  box-shadow: 0 2px 4px rgba(81, 50, 41, 0.18);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.skills-group::before,
+.contact-frame::before {
+  left: -34px;
+  transform: rotate(-38deg) scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+.skills-group::after,
+.contact-frame::after {
+  right: -34px;
+  transform: rotate(38deg) scaleX(0);
+  transform-origin: 0 50%;
+  transition-delay: 0.08s;
+}
+
+.contact-frame {
+  --tape: var(--bay);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills-group:hover::before,
+  .contact-frame:hover::before {
+    transform: rotate(-38deg) scaleX(1);
+  }
+
+  .skills-group:hover::after,
+  .contact-frame:hover::after {
+    transform: rotate(38deg) scaleX(1);
+  }
+}
+
+@media (hover: none) {
+  .skills-group.is-visible::before,
+  .contact-frame:has(.reveal.is-visible)::before {
+    transform: rotate(-38deg) scaleX(1);
+    transition-delay: 0.6s;
+  }
+
+  .skills-group.is-visible::after,
+  .contact-frame:has(.reveal.is-visible)::after {
+    transform: rotate(38deg) scaleX(1);
+    transition-delay: 0.7s;
+  }
 }
 
 /* ---- Ribbons (Ribbon component): scrolling washi tape between sections ---- */
