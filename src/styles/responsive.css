@@ -74,7 +74,7 @@
     --section-padding-x: 4vw;
     --gap: 12px;
     --fs-h2: clamp(1.65rem, 7.8vw, 2.1rem);
-    --fs-hero: clamp(1.95rem, 9.6vw, 2.6rem);
+    --fs-hero: clamp(2.3rem, 12vw, 3.1rem);
     --fs-body: 0.94rem;
     --fs-small: 0.84rem;
     --fs-tiny: 0.7rem;
