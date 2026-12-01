@@ -9,7 +9,7 @@ import Contact from './components/sections/Contact.jsx';
 import ScrollProgress from './components/ui/ScrollProgress.jsx';
 import BackToTop from './components/ui/BackToTop.jsx';
 import CursorFollower from './components/ui/CursorFollower.jsx';
-import PaperTear from './components/ui/PaperTear.jsx';
+import StitchLine from './components/ui/StitchLine.jsx';
 import SlideNav from './components/ui/SlideNav.jsx';
 import { useMagnetic } from './hooks/useMagnetic.js';
 
@@ -37,11 +37,11 @@ export default function App() {
         <main id="main">
           <About />
           <Projects />
-          <PaperTear back="blue" front="bay" seed={7} tilt="-1deg" />
+          <StitchLine seed={1} />
           <Skills />
         </main>
 
-        <PaperTear back="bay" front="blue" seed={21} tilt="0.8deg" />
+        <StitchLine seed={4} />
         <Contact />
 
         <SlideNav />

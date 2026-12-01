@@ -228,56 +228,120 @@
   }
 }
 
-/* ---- Torn-paper dividers (PaperTear component) ----
-   Two torn strips, one behind the other. --p-back / --p-front (0..1, set
-   on scroll) open each strip from left to right; --py-* is the parallax. */
-.tear {
-  --p-back: 1;
-  --p-front: 1;
+/* ---- Stitched dividers (StitchLine component) ----
+   --sewn (0..1, set on scroll) reveals the running stitch from the left;
+   the needle is moved along the seam in JS. Thread = Mother Earth by day,
+   The Bay at night. */
+.stitch {
+  --sewn: 0;
+  --thread: var(--brown);
   position: relative;
-  z-index: 1;
-  width: calc(100% + 4rem);
-  height: 78px;
-  margin: clamp(0.75rem, 3vh, 1.75rem) -2rem;
-  rotate: var(--tilt);
+  max-width: var(--max-width);
+  height: 40px;
+  margin: clamp(0.5rem, 2vh, 1.25rem) auto;
+  padding-inline: var(--section-padding-x);
+  box-sizing: content-box;
+  pointer-events: none;
 }
 
-.tear-layer {
-  position: absolute;
-  left: 0;
+:root[data-theme="dark"] .stitch {
+  --thread: var(--bay);
+}
+
+.stitch-svg {
+  display: block;
   width: 100%;
+  height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 4px 0 rgba(81, 50, 41, 0.18));
-  will-change: transform, clip-path;
 }
 
-:root[data-theme="dark"] .tear-layer {
-  filter: drop-shadow(0 4px 0 rgba(23, 13, 10, 0.6));
-}
-
-.tear-layer--back {
-  top: 0;
-  height: 60px;
-  translate: 0 var(--py-back, 0px);
-  clip-path: inset(-40px calc((1 - var(--p-back)) * 100%) -40px 0);
-}
-
-.tear-layer--front {
-  top: 20px;
-  height: 56px;
-  translate: 0 var(--py-front, 0px);
-  clip-path: inset(-40px calc((1 - var(--p-front)) * 100%) -40px 0);
-}
-
-.tear-layer path {
-  stroke: var(--brown);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
+.stitch-svg path {
+  fill: none;
   vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
 }
 
-.tear-fill--blue { fill: var(--blue); }
-.tear-fill--bay  { fill: var(--bay); }
+/* running stitch: short dashes with gaps */
+.stitch-thread {
+  stroke: var(--thread);
+  stroke-width: 2.6;
+  stroke-dasharray: 14 9;
+  clip-path: inset(-20px calc((1 - var(--sewn)) * 100%) -20px 0);
+}
+
+/* needle holes ahead of the needle */
+.stitch-holes {
+  stroke: var(--line-soft);
+  stroke-width: 2.6;
+  stroke-dasharray: 0.1 23;
+}
+
+/* the needle box spans the svg; its own svg is placed so (0,0) = needle tip */
+.stitch-needle {
+  position: absolute;
+  top: 0;
+  left: var(--section-padding-x);
+  width: 0;
+  height: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stitch-needle svg {
+  position: absolute;
+  /* drawn at 1.3x: the tip (viewBox 0,0) lands on the box origin */
+  left: -83.2px;
+  top: -18.2px;
+  overflow: visible;
+  filter: drop-shadow(1px 2px 0 rgba(81, 50, 41, 0.25));
+}
+
+.stitch-needle-body {
+  fill: var(--cream);
+  stroke: var(--brown);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .stitch-needle-body {
+  fill: var(--blue);
+}
+
+.stitch-needle-eye {
+  fill: var(--surface);
+  stroke: var(--brown);
+  stroke-width: 0.8;
+}
+
+.stitch-needle-thread {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* needle rests out of sight until sewing starts, and is put away when done */
+.stitch.is-idle .stitch-needle,
+.stitch.is-static .stitch-needle {
+  opacity: 0;
+}
+
+.stitch.is-done .stitch-needle {
+  opacity: 0;
+  transition-delay: 0.6s;
+}
+
+/* a tiny knot at the start of the seam */
+.stitch::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--section-padding-x) - 4px);
+  top: calc(var(--knot-y, 50%) - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--thread);
+  opacity: min(1, calc(var(--sewn) * 20));
+}
 
 /* ---- Slide navigator (SlideNav component), desktop only ---- */
 .slide-nav {
