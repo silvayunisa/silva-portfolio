@@ -65,9 +65,7 @@ berubah otomatis karena isinya dibaca dari data yang sama dengan barisnya.
 - **Projects** — grid bento, kartu terangkat dengan bayangan datar saat hover;
   project `layout: 'full'` memenuhi satu baris.
 - **Interaksi per section** — kartu project: sudut kertas terlipat (page
-  curl) dan coretan tangan di bawah judul saat hover; kotak Skills dan
-  Contact: selotip washi muncul di pojok saat hover (di HP saat masuk layar);
-  garis jahitan di antara
+  curl) dan coretan tangan di bawah judul saat hover; garis jahitan di antara
   section yang terjahit dari kiri ke kanan saat di-scroll, dengan jarum dan
   benang di ujungnya (`StitchLine.jsx`); navigator slide
   "02 / 04" dengan tombol ↑/↓ di kiri bawah (`SlideNav.jsx`, desktop lebar);
